@@ -1098,7 +1098,7 @@ const visaFormTranslations = {
     no: "Нет",
     notesLbl: "Дополнительная информация",
     notesPh: "Если у вас был отказ, предыдущая виза или другие обстоятельства, укажите здесь",
-    consent: "Подтверждаю правильность предоставленных данных и согласен(на) на связь с My Next Trip по поводу заявки.",
+    consent: "Подтверждаю, что предоставленные мною данные являются достоверными, и согласен(на) на то, чтобы My Next Trip связался со мной по поводу моей заявки.",
     submit: "Отправить заявку"
   },
   en: {
@@ -1125,7 +1125,7 @@ const visaFormTranslations = {
     notesLbl: "Additional Information",
     notesPh: "If you have a previous refusal, past visa, or any specifics, please mention here",
     consent: "I confirm that the submitted information is accurate and agree that My Next Trip may contact me regarding this request.",
-    submit: "Submit Application"
+    submit: "Submit an Inquiry"
   }
 };
 
@@ -1135,6 +1135,29 @@ function initVisaModal() {
 
   const lang = (typeof currentAppLang !== 'undefined') ? currentAppLang : 'hy';
   const t = visaFormTranslations[lang] || visaFormTranslations.hy;
+
+  const visaCountries = [
+    { val: "Spain", hy: "🇪🇸 Իսպանիա", ru: "🇪🇸 Испания", en: "🇪🇸 Spain" },
+    { val: "Italy", hy: "🇮🇹 Իտալիա", ru: "🇮🇹 Италия", en: "🇮🇹 Italy" },
+    { val: "Greece", hy: "🇬🇷 Հունաստան", ru: "🇬🇷 Греция", en: "🇬🇷 Greece" },
+    { val: "Cyprus", hy: "🇨🇾 Կիպրոս", ru: "🇨🇾 Кипр", en: "🇨🇾 Cyprus" },
+    { val: "France", hy: "🇫🇷 Ֆրանսիա", ru: "🇫🇷 Франция", en: "🇫🇷 France" },
+    { val: "Germany", hy: "🇩🇪 Գերմանիա", ru: "🇩🇪 Германия", en: "🇩🇪 Germany" },
+    { val: "Czech Republic", hy: "🇨🇿 Չեխիա", ru: "🇨🇿 Чехия", en: "🇨🇿 Czech Republic" },
+    { val: "Netherlands", hy: "🇳🇱 Նիդերլանդներ", ru: "🇳🇱 Нидерланды", en: "🇳🇱 Netherlands" },
+    { val: "Romania", hy: "🇷🇴 Ռումինիա", ru: "🇷🇴 Румыния", en: "🇷🇴 Romania" },
+    { val: "Bulgaria", hy: "🇧🇬 Բուլղարիա", ru: "🇧🇬 Болгария", en: "🇧🇬 Bulgaria" },
+    { val: "Austria", hy: "🇦🇹 Ավստրիա", ru: "🇦🇹 Австрия", en: "🇦🇹 Austria" },
+    { val: "Croatia", hy: "🇭🇷 Խորվաթիա", ru: "🇭🇷 Хорватия", en: "🇭🇷 Croatia" },
+    { val: "Poland", hy: "🇵🇱 Լեհաստան", ru: "🇵🇱 Польша", en: "🇵🇱 Poland" },
+    { val: "Lithuania", hy: "🇱🇹 Լիտվա", ru: "🇱🇹 Литва", en: "🇱🇹 Lithuania" },
+    { val: "United Kingdom", hy: "🇬🇧 Միացյալ Թագավորություն", ru: "🇬🇧 Великобритания", en: "🇬🇧 United Kingdom" },
+    { val: "USA", hy: "🇺🇸 ԱՄՆ", ru: "🇺🇸 США", en: "🇺🇸 USA" },
+    { val: "Canada", hy: "🇨🇦 Կանադա", ru: "🇨🇦 Канада", en: "🇨🇦 Canada" },
+    { val: "Slovakia", hy: "🇸🇰 Սլովակիա", ru: "🇸🇰 Словакия", en: "🇸🇰 Slovakia" },
+    { val: "Other", hy: "🌍 Այլ", ru: "🌍 Другая страна", en: "🌍 Other" }
+  ];
+  const countryOptionsHtml = visaCountries.map(c => `<option value="${c.val}">${c[lang] || c.hy}</option>`).join('');
 
   const modal = document.createElement('div');
   modal.id = 'mnt-visa-modal-wrap';
@@ -1211,25 +1234,7 @@ function initVisaModal() {
               </span>
               <select required>
                 <option value="" disabled selected>${t.destPh}</option>
-                <option value="Spain">🇪🇸 Իսպանիա (Spain)</option>
-                <option value="Italy">🇮🇹 Իտալիա (Italy)</option>
-                <option value="Greece">🇬🇷 Հունաստան (Greece)</option>
-                <option value="Cyprus">🇨🇾 Կիպրոս (Cyprus)</option>
-                <option value="France">🇫🇷 Ֆրանսիա (France)</option>
-                <option value="Germany">🇩🇪 Գերմանիա (Germany)</option>
-                <option value="Czech Republic">🇨🇿 Չեխիա (Czechia)</option>
-                <option value="Netherlands">🇳🇱 Նիդերլանդներ (Netherlands)</option>
-                <option value="Romania">🇷🇴 Ռումինիա (Romania)</option>
-                <option value="Bulgaria">🇧🇬 Բուլղարիա (Bulgaria)</option>
-                <option value="Austria">🇦🇹 Ավստրիա (Austria)</option>
-                <option value="Croatia">🇭🇷 Խորվաթիա (Croatia)</option>
-                <option value="Poland">🇵🇱 Լեհաստան (Poland)</option>
-                <option value="Lithuania">🇱🇹 Լիտվա (Lithuania)</option>
-                <option value="United Kingdom">🇬🇧 Միացյալ Թագավորություն (UK)</option>
-                <option value="USA">🇺🇸 ԱՄՆ (USA)</option>
-                <option value="Canada">🇨🇦 Կանադա (Canada)</option>
-                <option value="Slovakia">🇸🇰 Սլովակիա (Slovakia)</option>
-                <option value="Other">🌍 Այլ (Other)</option>
+                ${countryOptionsHtml}
               </select>
             </div>
           </div>
@@ -1360,7 +1365,7 @@ const groupTourFormTranslations = {
     phonePh: "Номер телефона*",
     whatsappPh: "WhatsApp (по желанию)",
     commentPh: "Вопрос или комментарий (по желанию)",
-    consent: "Подтверждаю правильность предоставленных данных и согласен(на) на связь с My Next Trip по поводу заявки.",
+    consent: "Подтверждаю, что предоставленные мною данные являются достоверными, и согласен(на) на то, чтобы My Next Trip связался со мной по поводу моей заявки.",
     submit: "Отправить заявку"
   },
   en: {
@@ -1375,7 +1380,7 @@ const groupTourFormTranslations = {
     whatsappPh: "WhatsApp (optional)",
     commentPh: "Question or comment (optional)",
     consent: "I confirm that the submitted information is accurate and agree that My Next Trip may contact me regarding this request.",
-    submit: "Submit Inquiry"
+    submit: "Submit an Inquiry"
   }
 };
 
