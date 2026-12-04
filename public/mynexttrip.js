@@ -15,17 +15,91 @@ function openTourDetailModal(index) {
     if (e.target === modal) closeTourDetailModal();
   };
 
-  const btnLabel = curL === 'hy' ? 'Ուղարկել հարցում' : (curL === 'ru' ? 'Отправить запрос' : 'Send an Inquiry');
+  const btnLabel = curL === 'hy' ? 'Ուղարկել հայտը' : (curL === 'ru' ? 'Отправить заявку' : 'Send an Inquiry');
   const routeLabel = curL === 'hy' ? 'Երթուղի' : (curL === 'ru' ? 'Маршрут' : 'Route');
   const aboutLabel = curL === 'hy' ? 'Շրջագայության մասին' : (curL === 'ru' ? 'О путешествии' : 'About the Tour');
-  const stopsLabel = curL === 'hy' ? 'Հիմնական կանգառներ' : (curL === 'ru' ? 'Ключевые остановки' : 'Key Highlights');
+  const stopsLabel = curL === 'hy' ? 'Հիմնական կանգառներ' : (curL === 'ru' ? 'Ключевые остановки' : 'Key Stops');
+  const incLabel = curL === 'hy' ? 'Արժեքի մեջ ներառված է' : (curL === 'ru' ? 'В стоимость включено' : 'Included in the Price');
+  const excLabel = curL === 'hy' ? 'Արժեքի մեջ ներառված չէ' : (curL === 'ru' ? 'В стоимость не включено' : 'Not Included in the Price');
+  const hlLabel = curL === 'hy' ? 'Առանձնահատկություններ (Highlights)' : (curL === 'ru' ? 'Особенности (Highlights)' : 'Highlights');
+  const accomLabel = curL === 'hy' ? 'Բնակության տարբերակներ' : (curL === 'ru' ? 'Варианты размещения' : 'Accommodation Options');
+  const hotelsLabel = curL === 'hy' ? 'Կացության վայրեր' : (curL === 'ru' ? 'Места проживания (Отели)' : 'Hotels / Places of Stay');
+
+  // Top info pills (Group size, Age, Guarantee, Group leader)
+  const metaPillsList = (data.metaInfo && data.metaInfo[curL]) ? data.metaInfo[curL] : (data.metaInfo ? data.metaInfo.hy : []);
+  const metaPillsHtml = metaPillsList.length ? `
+    <div class="mnt-tour-meta-pills">
+      ${metaPillsList.map(m => `<span class="mnt-tour-info-pill"><strong>${m.label}:</strong> ${m.val}</span>`).join('')}
+    </div>
+  ` : '';
 
   const stopsList = (data.stops && data.stops[curL]) ? data.stops[curL] : (data.stops ? data.stops.hy : []);
-  const stopsHtml = stopsList.map(s => `
-    <li class="mnt-tour-stop-item">
-      <div><strong>${s.name}</strong> — ${s.desc}</div>
-    </li>
-  `).join('');
+  const stopsHtml = stopsList.length ? `
+    <h4 class="mnt-tour-section-heading">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      ${stopsLabel}
+    </h4>
+    <ul class="mnt-tour-stops-list">
+      ${stopsList.map(s => `<li class="mnt-tour-stop-item"><div><strong>${s.name}</strong> — ${s.desc}</div></li>`).join('')}
+    </ul>
+  ` : '';
+
+  const highlightsList = (data.highlights && data.highlights[curL]) ? data.highlights[curL] : (data.highlights ? data.highlights.hy : []);
+  const highlightsHtml = highlightsList.length ? `
+    <div class="mnt-tour-highlight-box">
+      <h4 class="mnt-tour-section-heading" style="margin-top:0 !important;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        ${hlLabel}
+      </h4>
+      <ul class="mnt-tour-check-list">
+        ${highlightsList.map(item => `<li><span class="hl-dot">★</span><span>${item}</span></li>`).join('')}
+      </ul>
+    </div>
+  ` : '';
+
+  const accomText = (data.accommodation && data.accommodation[curL]) ? data.accommodation[curL] : (data.accommodation ? data.accommodation.hy : '');
+  const accomHtml = accomText ? `
+    <h4 class="mnt-tour-section-heading">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M3 21h18M3 7v14M21 7v14M6 21V11a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10"/></svg>
+      ${accomLabel}
+    </h4>
+    <div class="mnt-tour-accom-box">${accomText}</div>
+  ` : '';
+
+  const hotelsList = data.hotels || [];
+  const hotelsHtml = hotelsList.length ? `
+    <h4 class="mnt-tour-section-heading">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
+      ${hotelsLabel}
+    </h4>
+    <ul class="mnt-tour-hotels-list">
+      ${hotelsList.map(h => `<li><span>🏨</span><strong>${h}</strong></li>`).join('')}
+    </ul>
+  ` : '';
+
+  const incList = (data.included && data.included[curL]) ? data.included[curL] : (data.included ? data.included.hy : []);
+  const incHtml = incList.length ? `
+    <h4 class="mnt-tour-section-heading">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      ${incLabel}
+    </h4>
+    <ul class="mnt-tour-inc-list">
+      ${incList.map(item => `<li><span class="inc-check">✓</span><span>${item}</span></li>`).join('')}
+    </ul>
+  ` : '';
+
+  const excList = (data.notIncluded && data.notIncluded[curL]) ? data.notIncluded[curL] : (data.notIncluded ? data.notIncluded.hy : []);
+  const excHtml = excList.length ? `
+    <h4 class="mnt-tour-section-heading">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      ${excLabel}
+    </h4>
+    <ul class="mnt-tour-exc-list">
+      ${excList.map(item => `<li><span class="exc-cross">✕</span><span>${item}</span></li>`).join('')}
+    </ul>
+  ` : '';
+
+  const safeTourTitle = (data.title[curL] || data.title.hy).replace(/'/g, "\\'");
 
   modal.innerHTML = `
     <div class="mnt-tour-detail-card" onclick="event.stopPropagation()">
@@ -34,7 +108,7 @@ function openTourDetailModal(index) {
       <div class="mnt-tour-detail-body-scroll">
         <div class="mnt-tour-detail-content">
           <div class="mnt-tour-detail-badges">
-            <span class="mnt-tour-date-badge">
+            <span class="mnt-tour-modal-date-badge">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
               ${data.days[curL] || data.days.hy} (${data.dates})
             </span>
@@ -42,10 +116,12 @@ function openTourDetailModal(index) {
           </div>
           <h3 class="mnt-tour-detail-title">${data.title[curL] || data.title.hy}</h3>
           
-          <div class="mnt-tour-route-badge" style="margin-bottom: 16px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="mnt-tour-modal-route-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             <span><strong>${routeLabel}:</strong> ${data.route[curL] || data.route.hy}</span>
           </div>
+
+          ${metaPillsHtml}
 
           <h4 class="mnt-tour-section-heading">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -53,15 +129,14 @@ function openTourDetailModal(index) {
           </h4>
           <p class="mnt-tour-rich-desc">${data.intro[curL] || data.intro.hy}</p>
 
-          <h4 class="mnt-tour-section-heading">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            ${stopsLabel}
-          </h4>
-          <ul class="mnt-tour-stops-list">
-            ${stopsHtml}
-          </ul>
+          ${highlightsHtml}
+          ${stopsHtml}
+          ${accomHtml}
+          ${hotelsHtml}
+          ${incHtml}
+          ${excHtml}
 
-          <button class="mnt-tour-detail-inquire-btn" onclick="closeTourDetailModal(); openMyNextTripModal('group', { dest: '${(data.title[curL] || data.title.hy).replace(/'/g, "\\'")}' })">
+          <button class="mnt-tour-detail-inquire-btn" onclick="closeTourDetailModal(); openGroupTourModal('${safeTourTitle}')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform: rotate(45deg);"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
             <span>${btnLabel}</span>
           </button>
@@ -82,6 +157,7 @@ function closeTourDetailModal() {
 }
 window.openTourDetailModal = openTourDetailModal;
 window.closeTourDetailModal = closeTourDetailModal;
+
 // Immediate Hero Video Autoplay Enforcer on Script Load
 (function immediateHeroVideoInit() {
   function fixVideo() {
@@ -957,6 +1033,7 @@ function renderVisaSection() {
 
 function openVisaConsultationModal() {
   initVisaModal();
+  if (document.getElementById("mnt-group-modal-wrap")?.classList.contains("active")) { initGroupTourModal(); document.getElementById("mnt-group-modal-wrap").classList.add("active"); }
   const vModal = document.getElementById('mnt-visa-modal-wrap');
   if (vModal) {
     vModal.classList.add('active');
@@ -1264,7 +1341,204 @@ function initVisaModal() {
   }
 }
 window.openVisaConsultationModal = openVisaConsultationModal;
+
 window.closeVisaConsultationModal = closeVisaConsultationModal;
+
+// =========================================================================
+// Dedicated Group Tour Inquiry Modal (ONLY for Group Tours)
+// =========================================================================
+const groupTourFormTranslations = {
+  hy: {
+    heroTitle: "Խմբային տուրի հայտ",
+    heroDesc: "Լրացրեք տվյալները, և մեր մասնագետը կապ կհաստատի Ձեզ հետ՝ տուրի մանրամասների վերաբերյալ:",
+    back: "Հետ վերադառնալ",
+    success: "Շնորհակալություն: Ձեր հայտն ընդունված է: Մեր մասնագետը շուտով կկապվի Ձեզ հետ:",
+    tourNamePh: "Տուրի անվանումը*",
+    tourSelectDefault: "Ընտրեք խմբային տուրը*",
+    namePh: "Անուն, ազգանուն*",
+    phonePh: "Հեռախոսահամար*",
+    whatsappPh: "WhatsApp (ըստ ցանկության)",
+    commentPh: "Հարց կամ մեկնաբանություն (ըստ ցանկության)",
+    consent: "Հաստատում եմ, որ ներկայացված տվյալները ճիշտ են և համաձայն եմ, որ My Next Trip-ը կապ հաստատի ինձ հետ՝ հայտի վերաբերյալ:",
+    submit: "Ուղարկել հայտը"
+  },
+  ru: {
+    heroTitle: "Заявка на групповой тур",
+    heroDesc: "Заполните данные, и наш специалист свяжется с Вами по всем деталям тура:",
+    back: "Назад",
+    success: "Спасибо! Ваша заявка принята. Наш специалист скоро свяжется с Вами.",
+    tourNamePh: "Название тура*",
+    tourSelectDefault: "Выберите групповой тур*",
+    namePh: "Имя, фамилия*",
+    phonePh: "Номер телефона*",
+    whatsappPh: "WhatsApp (по желанию)",
+    commentPh: "Вопрос или комментарий (по желанию)",
+    consent: "Подтверждаю правильность предоставленных данных и согласен(на) на связь с My Next Trip по поводу заявки.",
+    submit: "Отправить заявку"
+  },
+  en: {
+    heroTitle: "Group Tour Inquiry",
+    heroDesc: "Fill in your details and our specialist will contact you regarding the tour details:",
+    back: "Go Back",
+    success: "Thank you! Your inquiry has been received. Our specialist will contact you shortly.",
+    tourNamePh: "Tour Name*",
+    tourSelectDefault: "Select Group Tour*",
+    namePh: "Full Name*",
+    phonePh: "Phone Number*",
+    whatsappPh: "WhatsApp (optional)",
+    commentPh: "Question or comment (optional)",
+    consent: "I confirm that the submitted information is accurate and agree that My Next Trip may contact me regarding this request.",
+    submit: "Submit Inquiry"
+  }
+};
+
+function initGroupTourModal(selectedTourName) {
+  const existing = document.getElementById('mnt-group-modal-wrap');
+  if (existing) existing.remove();
+
+  const lang = (typeof currentAppLang !== 'undefined') ? currentAppLang : 'hy';
+  const t = groupTourFormTranslations[lang] || groupTourFormTranslations.hy;
+  const toursData = window.__tourTranslationsData || [];
+
+  const optionsHtml = toursData.map(tr => {
+    const titleStr = (tr.title && tr.title[lang]) ? tr.title[lang] : (tr.title ? tr.title.hy : '');
+    const isSel = selectedTourName && titleStr.toLowerCase() === selectedTourName.toLowerCase();
+    return `<option value="${titleStr.replace(/"/g, '&quot;')}" ${isSel ? 'selected' : ''}>${titleStr}</option>`;
+  }).join('');
+
+  const hasPreselect = Boolean(selectedTourName);
+
+  const modal = document.createElement('div');
+  modal.id = 'mnt-group-modal-wrap';
+  modal.innerHTML = `
+    <div class="mnt-visa-modal-card mnt-group-modal-card" onclick="event.stopPropagation()">
+      <!-- Top Bar -->
+      <div class="mnt-visa-modal-topbar">
+        <div class="mnt-modal-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(45deg);"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          <div>
+            <strong>My Next Trip</strong>
+            <span>TRAVEL AGENCY</span>
+          </div>
+        </div>
+        <button class="mnt-modal-back-btn" type="button" onclick="closeGroupTourModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>${t.back}</span>
+        </button>
+      </div>
+
+      <!-- Subtitle Header -->
+      <div class="mnt-group-form-header">
+        <h2>${t.heroTitle}</h2>
+        <p>${t.heroDesc}</p>
+      </div>
+
+      <!-- Form -->
+      <form class="mnt-group-form-body" id="mnt-group-inquiry-form" onsubmit="handleGroupTourFormSubmit(event)">
+        <div id="mnt-group-success-box" style="display:none; margin-bottom: 16px;" class="mnt-success-alert">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+          <p>${t.success}</p>
+        </div>
+
+        <div class="mnt-group-fields-stack">
+          <!-- 1. Tour Name (Տուրի անվանումը*) -->
+          <div class="mnt-group-pill-input mnt-group-pill-highlighted">
+            <span class="mnt-group-pill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            <select id="mnt-group-tour-select" required aria-label="${t.tourNamePh}">
+              <option value="" disabled ${!hasPreselect ? 'selected' : ''}>${t.tourNamePh}</option>
+              ${optionsHtml}
+            </select>
+          </div>
+
+          <!-- 2. Full Name (Անուն, ազգանուն*) -->
+          <div class="mnt-group-pill-input">
+            <span class="mnt-group-pill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input type="text" required placeholder="${t.namePh}" />
+          </div>
+
+          <!-- 3. Phone (Հեռախոսահամար*) -->
+          <div class="mnt-group-pill-input">
+            <span class="mnt-group-pill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <input type="tel" required placeholder="${t.phonePh}" />
+          </div>
+
+          <!-- 4. WhatsApp (ըստ ցանկության) -->
+          <div class="mnt-group-pill-input">
+            <span class="mnt-group-pill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M16.5 12c0 2.5-2 4.5-4.5 4.5a4.48 4.48 0 0 1-2.4-.7L6 17l1.2-3.6a4.48 4.48 0 0 1-.7-2.4c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5z"/></svg>
+            </span>
+            <input type="tel" placeholder="${t.whatsappPh}" />
+          </div>
+
+          <!-- 5. Question or comment (Հարց կամ մեկնաբանություն (ըստ ցանկության)) -->
+          <div class="mnt-group-pill-input mnt-group-pill-textarea">
+            <span class="mnt-group-pill-icon" style="align-self: flex-start; margin-top: 12px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="#0284c7"/><circle cx="12" cy="10" r="1" fill="#0284c7"/><circle cx="15" cy="10" r="1" fill="#0284c7"/></svg>
+            </span>
+            <textarea rows="3" placeholder="${t.commentPh}"></textarea>
+          </div>
+        </div>
+
+        <div class="mnt-visa-consent" style="margin-top: 16px;">
+          <input type="checkbox" id="mnt-group-agree" required checked />
+          <label for="mnt-group-agree">${t.consent}</label>
+        </div>
+
+        <div class="mnt-visa-submit-row">
+          <button type="submit" class="mnt-visa-submit-btn" style="width: 100%; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform: rotate(45deg);"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <span>${t.submit}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  modal.onclick = (e) => {
+    if (e.target === modal) closeGroupTourModal();
+  };
+
+  document.body.appendChild(modal);
+}
+
+function openGroupTourModal(selectedTourName) {
+  initGroupTourModal(selectedTourName || '');
+  const gModal = document.getElementById('mnt-group-modal-wrap');
+  if (gModal) {
+    gModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeGroupTourModal() {
+  const gModal = document.getElementById('mnt-group-modal-wrap');
+  if (gModal) {
+    gModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+function handleGroupTourFormSubmit(e) {
+  e.preventDefault();
+  const successBox = document.getElementById('mnt-group-success-box');
+  const form = document.getElementById('mnt-group-inquiry-form');
+  if (successBox) successBox.style.display = 'flex';
+  if (form) form.reset();
+  setTimeout(() => {
+    closeGroupTourModal();
+    if (successBox) successBox.style.display = 'none';
+  }, 3500);
+}
+
+window.openGroupTourModal = openGroupTourModal;
+window.closeGroupTourModal = closeGroupTourModal;
+
 
 
 // =========================================================================
@@ -3348,8 +3622,8 @@ function enforceCustomAssets() {
     {
       title: {
         hy: "MSC WORLD ASIA. 4 ԵՐԿԻՐ, 8 ՔԱՂԱՔ, ԵՎ ԵՎՐՈՊԱԿԱՆ ԱՆՄՈՌԱՆԱԼԻ ԱՐԿԱԾՆԵՐ։",
-        ru: "MSC WORLD ASIA: 4 страны, 8 городов и незабываемый европейский круиз",
-        en: "MSC WORLD ASIA: 4 Countries, 8 Cities & Unforgettable European Cruise"
+        ru: "MSC WORLD ASIA: 4 страны, 8 городов и незабываемые европейские приключения",
+        en: "MSC WORLD ASIA: 4 Countries, 8 Cities & Unforgettable European Adventures"
       },
       days: {
         hy: "10 Օր / 9 Գիշեր",
@@ -3362,10 +3636,24 @@ function enforceCustomAssets() {
         ru: "Италия • Испания • Франция • Мальта",
         en: "Italy • Spain • France • Malta"
       },
+      metaInfo: {
+        hy: [
+          { label: "Երաշխիք", val: "Երաշխավորված, կազմակերպված և անվտանգ ճամփորդություն" },
+          { label: "Խմբի ղեկավար", val: "Փորձառու խմբի ղեկավարը կուղեկցի ամբողջ ուղևորության ընթացքում" }
+        ],
+        ru: [
+          { label: "Гарантия", val: "Гарантированное, организованное и безопасное путешествие" },
+          { label: "Руководитель группы", val: "Опытный тур-лидер сопровождает группу на протяжении всей поездки" }
+        ],
+        en: [
+          { label: "Guarantee", val: "Guaranteed, organized, and safe travel experience" },
+          { label: "Group Leader", val: "Experienced tour leader accompanies the group throughout the trip" }
+        ]
+      },
       intro: {
-        hy: "Պատկերացրե՛ք՝ մեկ անմոռանալի ուղևորության ընթացքում բացահայտում եք Իտալիայի, Իսպանիայի, Ֆրանսիայի և Մալթայի ամենագեղեցիկ քաղաքներն ու տեսարժան վայրերը: 🚢 MSC WORLD ASIA շքեղ զբոսանավով սպասվում է եվրոպական անմոռանալի կրուիզ՝ Միջերկրական ծովի գեղատեսիլ ափերով:",
-        ru: "Представьте: за одно незабываемое путешествие вы откроете для себя самые красивые города и достопримечательности Италии, Испании, Франции и Мальты! 🚢 На борту роскошного лайнера MSC WORLD ASIA вас ждет незабываемый европейский круиз по живописным берегам Средиземного моря.",
-        en: "Imagine: in one unforgettable journey you discover the most beautiful cities and landmarks of Italy, Spain, France, and Malta! 🚢 Aboard the luxury cruise liner MSC WORLD ASIA, an unforgettable European cruise along the picturesque Mediterranean shores awaits you."
+        hy: "Պատկերացրե՛ք՝ մեկ անմոռանալի ուղևորության ընթացքում բացահայտում եք Իտալիայի, Իսպանիայի, Ֆրանսիայի և Մալթայի ամենագեղեցիկ քաղաքներն ու տեսարժան վայրերը։ ✨ 🚢 MSC WORLD ASIA շքեղ զբոսանավով սպասվում է եվրոպական անմոռանալի կրուիզ՝ Միջերկրական ծովի գեղատեսիլ ափերով։ 🌊 Միացե՛ք այս բացառիկ ճանապարհորդությանը և բացահայտե՛ք Եվրոպան բոլորովին նոր տեսանկյունից՝ ծովային հանգստի, շքեղության և անմոռանալի կանգառների համադրությամբ։",
+        ru: "Представьте: за одно незабываемое путешествие вы откроете для себя самые красивые города и достопримечательности Италии, Испании, Франции и Мальты! ✨ 🚢 На борту роскошного лайнера MSC WORLD ASIA вас ждет незабываемый европейский круиз по живописным берегам Средиземного моря. 🌊 Присоединяйтесь к этому уникальному путешествию и откройте Европу с нового ракурса!",
+        en: "Imagine discovering the most beautiful cities and landmarks of Italy, Spain, France, and Malta in one unforgettable journey! ✨ 🚢 Aboard the luxury cruise ship MSC WORLD ASIA, an unforgettable European cruise along the scenic Mediterranean coast awaits you. 🌊 Join this exclusive voyage combining sea relaxation, luxury, and iconic European stops!"
       },
       stops: {
         hy: [
@@ -3399,14 +3687,71 @@ function enforceCustomAssets() {
           { name: "📍 Naples", desc: "home of pizza and Southern Italian spirit" }
         ]
       },
+      accommodation: {
+        hy: "Հասանելի են մի քանի կացության տարբերակներ (նավախցիկներ և հյուրանոց)։",
+        ru: "Доступно несколько вариантов размещения (каюты выбранной категории и отель).",
+        en: "Multiple accommodation options available (selected cruise cabin categories & hotel)."
+      },
+      included: {
+        hy: [
+          "Ավիատոմսեր (այս պահի դրությամբ գործող սակագնով)",
+          "Կացություն MSC World Asia նավում (ընտրված նավախցիկում)",
+          "Կացություն հյուրանոցում",
+          "Երեքանգամյա սնունդ զբոսանավում",
+          "Բոլոր անհրաժեշտ տրանսֆերները",
+          "Էքսկուրսիաներ բոլոր քաղաքներում՝ ըստ ծրագրի",
+          "Ռուսախոս լիցենզավորված գիդերի ծառայություններ",
+          "Ամենօրյա ժամանցային ծրագրեր և երեկոյան շոուներ",
+          "Լողավազանների և ժամանցային գոտիների օգտագործում",
+          "Երեխաների և մեծահասակների համար նախատեսված ժամանց",
+          "Նավահանգստային հարկեր և զբոսանավի պարտադիր թեյավճարներ"
+        ],
+        ru: [
+          "Авиабилеты (по действующему на данный момент тарифу)",
+          "Проживание на лайнере MSC World Asia (в выбранной каюте)",
+          "Проживание в отеле",
+          "Трехразовое питание на круизном лайнере",
+          "Все необходимые трансферы",
+          "Экскурсии во всех городах по программе",
+          "Услуги русскоязычных лицензированных гидов",
+          "Ежедневные развлекательные программы и вечерние шоу",
+          "Пользование бассейнами и зонами отдыха",
+          "Развлечения для детей и взрослых",
+          "Портовые сборы и обязательные чаевые на лайнере"
+        ],
+        en: [
+          "Flights (at the currently applicable fare)",
+          "Accommodation aboard MSC World Asia (in selected cabin)",
+          "Hotel accommodation",
+          "Full board (3 meals daily) aboard the cruise liner",
+          "All required transfers",
+          "Guided excursions in all cities per itinerary",
+          "Licensed Russian-speaking local guides",
+          "Daily entertainment programs and evening shows",
+          "Access to swimming pools and leisure zones",
+          "Activities for both adults and children",
+          "Port taxes and mandatory cruise gratuities"
+        ]
+      },
+      notIncluded: {
+        hy: [
+          "Վիզայի վճար և վիզայի ձևակերպման ծախսեր"
+        ],
+        ru: [
+          "Визовый сбор и расходы на оформление визы"
+        ],
+        en: [
+          "Visa fee and visa processing costs"
+        ]
+      },
       price: "€ 1,850",
       img: "/images/tours/cruise_med.jpg"
     },
     {
       title: {
         hy: "ԳԱՐՈՒՆԸ ՉԻՆԱՍՏԱՆՈՒՄ․ Վեց կանգառ, մեկ ճանապարհորդություն",
-        ru: "Весна в Китае: 6 остановок, одно грандиозное путешествие",
-        en: "Spring in China: 6 Stops, One Grand Journey"
+        ru: "Весна в Китае: 6 остановок, одно путешествие",
+        en: "Spring in China: 6 Stops, One Journey"
       },
       days: {
         hy: "14 Օր / 13 Գիշեր",
@@ -3419,35 +3764,112 @@ function enforceCustomAssets() {
         ru: "Ереван - Доха - Пекин - Шанхай - Фужун - Чжанцзяцзе - Чунцин - Чэнду - Доха - Ереван",
         en: "Yerevan - Doha - Beijing - Shanghai - Furong - Zhangjiajie - Chongqing - Chengdu - Doha - Yerevan"
       },
+      metaInfo: {
+        hy: [
+          { label: "Խմբի չափ", val: "30 անձ" },
+          { label: "Տարիք", val: "10–75" },
+          { label: "Խմբի ղեկավար", val: "Փորձառու խմբի ղեկավար ամբողջ ուղևորության ընթացքում" }
+        ],
+        ru: [
+          { label: "Размер группы", val: "30 чел." },
+          { label: "Возраст", val: "10–75" },
+          { label: "Руководитель", val: "Опытный руководитель группы на всем маршруте" }
+        ],
+        en: [
+          { label: "Group Size", val: "30 pax" },
+          { label: "Age", val: "10–75" },
+          { label: "Group Leader", val: "Experienced group leader throughout the journey" }
+        ]
+      },
       intro: {
-        hy: "Պատկերացրե՛ք՝ մի օր Ձեր առջև Չինական մեծ պատն է, մի քանի օր անց՝ ամպերի միջից բարձրացող ժայռերը, իսկ երեկոյան զբոսնում եք հնագույն քաղաքի նրբանցքներով՝ ջրվեժի ձայնի ներքո: Բացահայտեք Չինաստանի վեց տարբեր դեմքերը՝ կայսերական Պեկինից մինչև լեռնային Չունցին ու պանդաների Չենդու:",
-        ru: "Представьте: один день перед вами Великая Китайская стена, через пару дней — парящие среди облаков горы «Аватара», а вечером вы гуляете по улочкам древнего города под шум водопада. Откройте 6 разных граней Китая: от императорского Пекина до горного Чунцина и милых панд в Чэнду:",
-        en: "Imagine: one day you stand before the Great Wall of China, a few days later amid floating mountain peaks rising through the clouds, and in the evening stroll ancient town alleys to the sound of waterfalls. Discover the 6 faces of China: from imperial Beijing to mountainous Chongqing and giant pandas in Chengdu:"
+        hy: "🌸 Գարունը Չինաստանում | Մարտի 25-ից ապրիլի 7-ը, 2027 թ. | 14-օրյա խմբային տուր։ Պատկերացրեք՝ մի օր ձեր առջև Չինական մեծ պատն է, մի քանի օր անց՝ ամպերի միջից բարձրացող ժայռերը, իսկ երեկոյան զբոսնում եք հնագույն քաղաքի նրբանցքներով՝ ջրվեժի ձայնի ներքո։ Այս գարնանը բացահայտեք Չինաստանի վեց տարբեր դեմքերը՝ կայսերական Պեկինից մինչև նեոնային Չունցին ու պանդաների Չենդու։ 🇨🇳",
+        ru: "🌸 Весна в Китае | 25 марта – 7 апреля 2027 г. | 14-дневный групповой тур. Представьте: один день перед вами Великая Китайская стена, через пару дней — парящие среди облаков скалы, а вечером вы гуляете по улочкам древнего города под шум водопада. Откройте шесть граней Китая — от императорского Пекина до неонового Чунцина и панд в Чэнду! 🇨🇳",
+        en: "🌸 Spring in China | March 25 – April 7, 2027 | 14-day group tour. Imagine standing before the Great Wall one day, gazing at cliff pillars rising out of the clouds a few days later, and strolling ancient lantern-lit alleys over a waterfall at night. Discover six distinct faces of China — from imperial Beijing to neon Chongqing and giant pandas in Chengdu! 🇨🇳"
       },
       stops: {
         hy: [
           { name: "🏯 Պեկին", desc: "կայսերական պալատներ, հին թաղամասեր և լեռնաշղթաներով ձգվող Չինական մեծ պատը" },
-          { name: "🏙️ Շանհայ", desc: "երեկոյան լուսավորված երկնաքերեր, գետափնյա զբոսավայր և քաղաքի հին ու նոր թաղամասերը" },
-          { name: "⛰️ Ջանջիաձիե", desc: "ամպերի միջից բարձրացող քարե սյուներ ու խոր կիրճեր («Ավատարի» լողացող լեռները)" },
-          { name: "🏮 Ֆուռոնգ", desc: "ժայռի եզրին կառուցված հնագույն քաղաք, որի տների տակով ջրվեժ է թափվում" },
-          { name: "🚝 Չունցին", desc: "քաղաք, որտեղ գնացքն անցնում է բնակելի շենքի միջով, իսկ գետափը վառվում է հազարավոր լույսերով" },
+          { name: "🌆 Շանհայ", desc: "երեկոյան լուսավորված երկնաքերեր, գետափնյա զբոսավայր և քաղաքի հին ու նոր թաղամասերը՝ միևնույն համայնապատկերում" },
+          { name: "⛰️ Ջանջիաձե", desc: "ամպերի միջից բարձրացող քարե սյուներ ու խոր կիրճեր՝ «Ավատարի» լողացող լեռները" },
+          { name: "🏮 Ֆուրոնգ", desc: "ժայռի եզրին կառուցված հնագույն քաղաք, որի տների տակով ջրվեժ է թափվում և երեկոյան փայլում լապտերների լույսով" },
+          { name: "🚝 Չունցին", desc: "քաղաք, որտեղ գնացքն անցնում է բնակելի շենքի միջով, իսկ մութն ընկնելուն պես գետափը վառվում է հազարավոր լույսերով" },
           { name: "🐼 Չենդու", desc: "հսկա պանդաների, ավանդական թեյատների ու Սիչուանի կծու խոհանոցի քաղաքը" }
         ],
         ru: [
-          { name: "🏯 Пекин", desc: "императорские дворцы, хутуны и Великая Китайская стена" },
-          { name: "🏙️ Шанхай", desc: "небоскребы в огнях, набережная Вайтань и контраст эпох" },
-          { name: "⛰️ Чжанцзяцзе", desc: "каменные столбы и ущелья, вдохновившие парящие горы «Аватара»" },
-          { name: "🏮 Фужун", desc: "древний город на вершине водопада, оживающий в свете вечерних фонарей" },
-          { name: "🚝 Чунцин", desc: "киберпанк-мегаполис, где поезд проходит сквозь жилой дом" },
-          { name: "🐼 Чэнду", desc: "родина гигантских панд, чайных традиций и сычуаньской кухни" }
+          { name: "🏯 Пекин", desc: "императорские дворцы, старинные кварталы и Великая Китайская стена" },
+          { name: "🌆 Шанхай", desc: "вечерние небоскребы, набережная Вайтань и гармония старого и нового города" },
+          { name: "⛰️ Чжанцзяцзе", desc: "каменные столбы в облаках и глубокие каньоны — парящие горы «Аватара»" },
+          { name: "🏮 Фужун", desc: "древний город на краю скалы над водопадом, преображающийся в свете вечерних фонарей" },
+          { name: "🚝 Чунцин", desc: "мегаполис, где поезд проходит сквозь жилой дом, а набережная сияет тысячами огней" },
+          { name: "🐼 Чэнду", desc: "город гигантских панд, традиционных чайных домов и знаменитой сычуаньской кухни" }
         ],
         en: [
-          { name: "🏯 Beijing", desc: "imperial palaces, historic hutongs, and the Great Wall winding across mountain ridges" },
-          { name: "🏙️ Shanghai", desc: "illuminated futuristic skylines, the Bund promenade, and old meets new" },
-          { name: "⛰️ Zhangjiajie", desc: "soaring stone pillars and dramatic gorges that inspired Avatar's floating mountains" },
-          { name: "🏮 Furong", desc: "ancient town perched right on cliff edges with cascading waterfalls beneath houses" },
-          { name: "🚝 Chongqing", desc: "futuristic 3D city where light rails pass directly through residential high-rises" },
-          { name: "🐼 Chengdu", desc: "home of giant pandas, traditional tea houses, and renowned Sichuan cuisine" }
+          { name: "🏯 Beijing", desc: "imperial palaces, historic hutongs, and the Great Wall stretching across mountain ridges" },
+          { name: "🌆 Shanghai", desc: "illuminated skyscrapers, waterfront promenade, and old & modern districts in one panorama" },
+          { name: "⛰️ Zhangjiajie", desc: "stone pillars rising through the clouds and deep gorges — Avatar's floating mountains" },
+          { name: "🏮 Furong", desc: "ancient cliffside town built atop a cascading waterfall, glowing with lanterns at night" },
+          { name: "🚝 Chongqing", desc: "multi-level metropolis where trains pass right through residential buildings" },
+          { name: "🐼 Chengdu", desc: "home of giant pandas, traditional teahouses, and authentic Sichuan cuisine" }
+        ]
+      },
+      accommodation: {
+        hy: "Կացություն բարձրակարգ 4* հյուրանոցներում (հասանելի են մի քանի կացության տարբերակներ)։",
+        ru: "Проживание в отелях 4* (доступно несколько вариантов размещения).",
+        en: "4* hotel accommodation (multiple room options available)."
+      },
+      included: {
+        hy: [
+          "Երկկողմանի ավիատոմս՝ Երևան-Պեկին / Չենդու-Երևան",
+          "Ուղեբեռ՝ 25 կգ + 7 կգ ձեռքի ուղեբեռ",
+          "Ներքին տեղափոխություն արագընթաց գնացքներով և ներքին թռիչք",
+          "Տրանսֆերներ ամբողջ տուրի ընթացքում",
+          "Կացություն (4* հյուրանոցներ)",
+          "Նախաճաշ և ընթրիք",
+          "Բոլոր ծրագրային էքսկուրսիաները",
+          "Թանգարանների և տեսարժան վայրերի մուտքի տոմսեր",
+          "Ռուսալեզու փորձառու էքսկուրսավար",
+          "Հայ ուղեկցող ամբողջ տուրի ընթացքում",
+          "Թեյավճարներ գիդերին և ավտոբուսի վարորդներին"
+        ],
+        ru: [
+          "Авиабилеты туда-обратно: Ереван – Пекин / Чэнду – Ереван",
+          "Багаж 25 кг + 7 кг ручная кладь",
+          "Внутренние переезды на скоростных поездах и внутренний перелет",
+          "Все трансферы на протяжении тура",
+          "Проживание в отелях 4*",
+          "Завтраки и ужины",
+          "Экскурсии по программе",
+          "Входные билеты в музеи и парки",
+          "Опытный русскоязычный гид",
+          "Армянский сопровождающий на протяжении всего тура",
+          "Чаевые гидам и водителям автобусов"
+        ],
+        en: [
+          "Round-trip flights: Yerevan – Beijing / Chengdu – Yerevan",
+          "Baggage allowance: 25 kg + 7 kg carry-on",
+          "Domestic high-speed train transfers & domestic flight",
+          "All transfers throughout the tour",
+          "Accommodation in 4* hotels",
+          "Daily breakfast and dinner",
+          "Guided excursions per program",
+          "Entrance tickets to museums and attractions",
+          "Experienced Russian-speaking local guide",
+          "Armenian tour leader accompanying the entire trip",
+          "Tips/gratuities for guides and bus drivers"
+        ]
+      },
+      notIncluded: {
+        hy: [
+          "Տուրից դուրս (լրացուցիչ) էքսկուրսիաներ",
+          "Առողջական ապահովագրություն"
+        ],
+        ru: [
+          "Дополнительные экскурсии вне программы",
+          "Медицинская страховка"
+        ],
+        en: [
+          "Optional excursions outside the main program",
+          "Travel health insurance"
         ]
       },
       price: "€ 2,600",
@@ -3455,9 +3877,9 @@ function enforceCustomAssets() {
     },
     {
       title: {
-        hy: "ԱՆԳԼԻԱ – ՇՈՏԼԱՆԴԻԱ․ Բրիտանական լեգենդները․ ազնվականություն, հեքիաթային բնություն",
-        ru: "Англия – Шотландия: Британские легенды, аристократизм и сказочная природа",
-        en: "England & Scotland: British Legends, Aristocracy & Fairytale Nature"
+        hy: "ԱՆԳԼԻԱ – ՇՈՏԼԱՆԴԻԱ․ Բրիտանական լեգենդները․ ազնվականություն, հեքիաթային բնություն և արքայական պատմություն",
+        ru: "Англия – Шотландия: Британские легенды, аристократизм, сказочная природа и королевская история",
+        en: "England & Scotland: British Legends, Aristocracy, Fairytale Nature & Royal History"
       },
       days: {
         hy: "8 Օր / 7 Գիշեր",
@@ -3470,29 +3892,91 @@ function enforceCustomAssets() {
         ru: "Ереван - Лондон - Эдинбург - Лондон - Ереван",
         en: "Yerevan - London - Edinburgh - London - Yerevan"
       },
+      metaInfo: {
+        hy: [
+          { label: "Երաշխիք", val: "Երաշխավորված, կազմակերպված և անվտանգ ճամփորդություն" },
+          { label: "Խմբի ղեկավար", val: "Փորձառու խմբավարի ուղեկցություն ամբողջ ընթացքում" }
+        ],
+        ru: [
+          { label: "Гарантия", val: "Гарантированное, организованное и безопасное путешествие" },
+          { label: "Руководитель", val: "Сопровождение опытного тур-лидера на всем маршруте" }
+        ],
+        en: [
+          { label: "Guarantee", val: "Guaranteed, organized, and safe travel" },
+          { label: "Group Leader", val: "Accompanied by an experienced tour leader throughout" }
+        ]
+      },
       intro: {
-        hy: "Բացահայտե՛ք Անգլիայի և Շոտլանդիայի ամենագեղեցիկ քաղաքները մեկ ճանապարհորդության ընթացքում: Ձեզ սպասում են թագավորական պալատներ, միջնադարյան ամրոցներ, աշխարհի ամենահայտնի համալսարաններից մեկը, Լոնդոնի խորհրդանշական տեսարժան վայրերը և անմոռանալի նավարկություն Թեմզա գետով:",
-        ru: "Откройте для себя самые красивые города Англии и Шотландии за одно путешествие! Вас ждут королевские дворцы, средневековые замки, один из старейших университетов мира, культовые достопримечательности Лондона и незабываемый круиз по Темзе.",
-        en: "Discover the most beautiful cities of England and Scotland in one magnificent journey! Royal palaces, medieval castles, prestigious world-renowned universities, iconic London landmarks, and an unforgettable Thames river cruise await you."
+        hy: "Բացահայտե՛ք Անգլիայի և Շոտլանդիայի ամենագեղեցիկ քաղաքները մեկ ճանապարհորդության ընթացքում։ Ձեզ սպասում են թագավորական պալատներ, միջնադարյան ամրոցներ, աշխարհի ամենահայտնի համալսարաններից մեկը, Լոնդոնի խորհրդանշական տեսարժան վայրերը և անմոռանալի նավարկություն Թեմզա գետով։",
+        ru: "Откройте для себя самые красивые города Англии и Шотландии за одно путешествие! Вас ждут королевские дворцы, средневековые замки, один из самых знаменитых университетов мира, культовые достопримечательности Лондона и незабываемый круиз по Темзе.",
+        en: "Discover the most beautiful cities of England and Scotland in one journey! Royal palaces, medieval castles, one of the world's most famous universities, iconic London landmarks, and an unforgettable Thames River cruise await you."
       },
       stops: {
         hy: [
-          { name: "👑 Լոնդոն", desc: "Բիգ Բեն, Թաուեր կամուրջ, Բուքինգհեմյան պալատ և Թեմզա գետի նավարկություն" },
-          { name: "🏰 Էդինբուրգ", desc: "Շոտլանդիայի հպարտ մայրաքաղաքը, Էդինբուրգի հնագույն ամրոցը և Ռոյալ Մայլը" },
-          { name: "🎓 Օքսֆորդ / Քեմբրիջ", desc: "հնագույն համալսարանական քաղաքների ազնվական ճարտարապետությունը" },
-          { name: "🏞️ Շոտլանդական բնաշխարհ", desc: "մշուշոտ լեռներ, կանաչ հովիտներ և լեգենդներով լի լճեր" }
+          { name: "👑 Լոնդոն", desc: "Վեստմինստերյան աբբայություն, Բիգ Բեն, Բուքինգհեմյան պալատ, Թաուեր կամուրջ, Լոնդոնի աչք, Բրիտանական թանգարան և Ազգային պատկերասրահ" },
+          { name: "🏴 Էդինբուրգ", desc: "Ռոյալ Մայլ, Էդինբուրգի ամրոց, Շոտլանդիայի թագավորական գանձեր, Վիկտորիա փողոց և Հին քաղաք" },
+          { name: "🎓 Օքսֆորդ", desc: "Օքսֆորդի համալսարան, Ռեդքլիֆ Քամերա, Բոդլեյան գրադարան, Հառաչանքների կամուրջ և Քրայսթ Չերչ քոլեջ" },
+          { name: "🏰 Վինձոր և Թեմզա", desc: "Վինձորի ամրոց, Թագավորական սրահներ, Սուրբ Գեորգիի մատուռ և գեղատեսիլ նավարկություն Թեմզա գետով" }
         ],
         ru: [
-          { name: "👑 Лондон", desc: "Биг Бен, Тауэрский мост, Букингемский дворец и круиз по Темзе" },
-          { name: "🏰 Эдинбург", desc: "величественная столица Шотландии, старинный замок и Королевская миля" },
-          { name: "🎓 Оксфорд / Кембридж", desc: "аристократическая атмосфера старейших университетов мира" },
-          { name: "🏞️ Горная Шотландия", desc: "живописные туманные долины, замки и легендарные озера" }
+          { name: "👑 Лондон", desc: "Вестминстерское аббатство, Биг Бен, Букингемский дворец, Тауэрский мост, London Eye, Британский музей и Национальная галерея" },
+          { name: "🏴 Эдинбург", desc: "Королевская миля, Эдинбургский замок, королевские сокровища Шотландии, Виктория-стрит и Старый город" },
+          { name: "🎓 Оксфорд", desc: "Оксфордский университет, Камера Рэдклиффа, Бодлианская библиотека, Мост Вздохов и колледж Крайст-Черч" },
+          { name: "🏰 Виндзор и Темза", desc: "Виндзорский замок, Королевские залы, часовня Святого Георгия и круиз по реке Темзе" }
         ],
         en: [
-          { name: "👑 London", desc: "Big Ben, Tower Bridge, Buckingham Palace, and scenic Thames river cruise" },
-          { name: "🏰 Edinburgh", desc: "Scotland's proud capital, historic Edinburgh Castle, and the Royal Mile" },
-          { name: "🎓 Oxford / Cambridge", desc: "aristocratic collegiate Gothic architecture and timeless libraries" },
-          { name: "🏞️ Scottish Highlands", desc: "mist-shrouded hills, dramatic lochs, and storybook countryside" }
+          { name: "👑 London", desc: "Westminster Abbey, Big Ben, Buckingham Palace, Tower Bridge, London Eye, British Museum & National Gallery" },
+          { name: "🏴 Edinburgh", desc: "Royal Mile, Edinburgh Castle, Crown Jewels of Scotland, Victoria Street & medieval Old Town" },
+          { name: "🎓 Oxford", desc: "University of Oxford, Radcliffe Camera, Bodleian Library, Bridge of Sighs & Christ Church College" },
+          { name: "🏰 Windsor & Thames", desc: "Windsor Castle, State Apartments, St George's Chapel & scenic Thames River cruise" }
+        ]
+      },
+      accommodation: {
+        hy: "7 գիշեր հյուրանոցային կացություն ամենօրյա նախաճաշով (6 գիշեր Լոնդոնում, 1 գիշեր Էդինբուրգում)։",
+        ru: "7 ночей проживания в отелях с ежедневными завтраками (6 ночей в Лондоне, 1 ночь в Эдинбурге).",
+        en: "7 nights hotel accommodation with daily breakfast (6 nights in London, 1 night in Edinburgh)."
+      },
+      included: {
+        hy: [
+          "Ավիատոմսեր՝ Երևան – Լոնդոն – Երևան (ձեռքի ուղեբեռով)",
+          "Հյուրանոցային կացություն՝ 7 գիշեր (6 գիշեր Լոնդոնում, 1 գիշեր Էդինբուրգում) + նախաճաշ ամեն օր",
+          "Անհատական տրանսպորտային սպասարկում ամբողջ խմբի համար (օդանավակայան, Լոնդոնի մեծ շրջայց, Վինձոր, ուղեբեռի տեղափոխում)",
+          "Միջքաղաքային երկկողմանի գնացքի տոմսեր՝ Լոնդոն–Օքսֆորդ–Լոնդոն և Լոնդոն–Էդինբուրգ–Լոնդոն",
+          "Պրոֆեսիոնալ ռուսախոս զբոսավարներ բոլոր ծրագրային էքսկուրսիաների ընթացքում",
+          "Մուտքի տոմսեր՝ Վեստմինստերյան աբբայություն, Լոնդոնի աչք (London Eye), Էդինբուրգի ամրոց, Քրայսթ Չերչ քոլեջ (Օքսֆորդ), Վինձորի ամրոց, Բրիտանական թանգարան, Ազգային պատկերասրահ",
+          "Նավարկություն Թեմզա գետով (Tower Pier – Embankment Pier)",
+          "Խմբավարի ուղեկցություն և կազմակերպչական աջակցություն ամբողջ ուղևորության ընթացքում"
+        ],
+        ru: [
+          "Авиабилеты Ереван – Лондон – Ереван (с ручной кладью)",
+          "Проживание в отелях: 7 ночей (6 в Лондоне, 1 в Эдинбурге) + ежедневные завтраки",
+          "Индивидуальное транспортное обслуживание группы (трансферы из/в аэропорт, обзорный тур по Лондону, поездка в Виндзор)",
+          "Билеты на поезда туда-обратно: Лондон–Оксфорд–Лондон и Лондон–Эдинбург–Лондон",
+          "Профессиональные русскоязычные гиды на всех экскурсиях",
+          "Входные билеты: Вестминстерское аббатство, London Eye, Эдинбургский замок, колледж Крайст-Черч, Виндзорский замок, Британский музей, Национальная галерея",
+          "Круиз по реке Темзе (Tower Pier – Embankment Pier)",
+          "Сопровождение руководителя группы на протяжении всей поездки"
+        ],
+        en: [
+          "Round-trip flights: Yerevan – London – Yerevan (with carry-on baggage)",
+          "7 nights hotel stay (6 nights in London, 1 night in Edinburgh) with daily breakfast",
+          "Private group transport transfers (Luton airport, Grand London tour, Windsor excursion, luggage transfers)",
+          "Round-trip intercity train tickets: London–Oxford–London & London–Edinburgh–London",
+          "Professional Russian-speaking guides for all scheduled tours",
+          "Entrance tickets included: Westminster Abbey, London Eye, Edinburgh Castle, Christ Church College, Windsor Castle, British Museum & National Gallery",
+          "Thames River cruise ticket (Tower Pier to Embankment Pier)",
+          "Dedicated group leader accompaniment throughout the journey"
+        ]
+      },
+      notIncluded: {
+        hy: [
+          "Միայն Մեծ Բրիտանիայի վիզայի և վիզայի ձևակերպման հետ կապված ծախսերը"
+        ],
+        ru: [
+          "Только расходы на визу Великобритании и визовое оформление"
+        ],
+        en: [
+          "UK visa fee and visa processing expenses only"
         ]
       },
       price: "£ 1,950",
@@ -3501,8 +3985,8 @@ function enforceCustomAssets() {
     {
       title: {
         hy: "Ճապոնիա և Չինաստան․ ճանապարհորդություն դեպի ապագա և հնագույն քաղաքակրթություններ",
-        ru: "Япония и Китай: Путешествие в будущее и древние цивилизации",
-        en: "Japan & China: Journey to the Future & Ancient Civilizations"
+        ru: "Япония и Китай: путешествие в будущее и древние цивилизации",
+        en: "Japan & China: Journey to the Future and Ancient Civilizations"
       },
       days: {
         hy: "12 Օր / 11 Գիշեր",
@@ -3515,35 +3999,131 @@ function enforceCustomAssets() {
         ru: "Ереван - Токио - Осака - Пекин - Ереван",
         en: "Yerevan - Tokyo - Osaka - Beijing - Yerevan"
       },
+      metaInfo: {
+        hy: [
+          { label: "Խմբի չափ", val: "20–25 անձ" },
+          { label: "Տարիք", val: "10–75" },
+          { label: "Տևողություն", val: "12 օր / 11 գիշեր" }
+        ],
+        ru: [
+          { label: "Размер группы", val: "20–25 чел." },
+          { label: "Возраст", val: "10–75" },
+          { label: "Длительность", val: "12 дней / 11 ночей" }
+        ],
+        en: [
+          { label: "Group Size", val: "20–25 pax" },
+          { label: "Age", val: "10–75" },
+          { label: "Duration", val: "12 days / 11 nights" }
+        ]
+      },
+      highlights: {
+        hy: [
+          "ԱՐԺԵՔՆ ԻՐ ՄԵՋ ՆԵՐԱՌՈՒՄ Է ՃԱՊՈՆԻԱՅԻ ՄՈՒՏՔԻ ՎԻԶԱ ԻՆՉՊԵՍ ՆԱԵՎ ԴՈՀԱՅՈՒՄ ՔԱՂԱՔԱՅԻՆ ԷՔՍԿՈՒՐՍԻԱ"
+        ],
+        ru: [
+          "В СТОИМОСТЬ ВКЛЮЧЕНА ЯПОНСКАЯ ВИЗА, А ТАКЖЕ ОБЗОРНАЯ ГОРОДСКАЯ ЭКСКУРСИЯ В ДОХЕ"
+        ],
+        en: [
+          "THE PRICE INCLUDES THE JAPAN ENTRY VISA AS WELL AS A CITY EXCURSION IN DOHA"
+        ]
+      },
       intro: {
-        hy: "Մեկ ճանապարհորդություն՝ երկու բացառիկ աշխարհ: Պատրաստվում ենք միասին բացահայտել աշխարհի ամենաառաջադեմ երկրներից երկուսը՝ Ճապոնիան և Չինաստանը: Այստեղ ապագայի տեխնոլոգիաները համադրվում են հազարամյա ավանդույթների հետ, իսկ ժամանակակից մեգապոլիսներին հաջորդում են հնագույն տաճարներն ու շունչ կտրող բնապատկերները:",
-        ru: "Одно путешествие — два исключительных мира! Мы вместе откроем две самые передовые страны планеты — Японию и Китай. Здесь технологии будущего гармонично сочетаются с тысячелетними традициями, а ультрасовременные мегаполисы сменяются древними храмами и захватывающими дух пейзажами.",
-        en: "One journey, two extraordinary worlds! Together we explore two of the most advanced nations on earth — Japan and China. Here, cutting-edge technologies blend seamlessly with millennia-old traditions, while futuristic metropolises lead to ancient temples and breathtaking landscapes."
+        hy: "Մեկ ճանապարհորդություն՝ երկու բացառիկ աշխարհ։ Պատրաստվում ենք միասին բացահայտել աշխարհի ամենաառաջադեմ երկրներից երկուսը՝ Ճապոնիան և Չինաստանը։ Այստեղ ապագայի տեխնոլոգիաները համադրվում են հազարամյա ավանդույթների հետ, իսկ ժամանակակից մեգապոլիսներին հաջորդում են հնագույն տաճարներն ու շունչ կտրող բնապատկերները։ Մեզ սպասում են նոր համեր, զարմանալի բացահայտումներ և երկու տարբեր մշակույթների հետ անմոռանալի հանդիպումներ։",
+        ru: "Одно путешествие — два исключительных мира! Мы вместе откроем две самые передовые страны мира — Японию и Китай. Здесь технологии будущего сочетаются с тысячелетними традициями, а современные мегаполисы сменяются древними храмами и захватывающими дух пейзажами. Нас ждут новые вкусы, удивительные открытия и незабываемое знакомство с двумя великими культурами!",
+        en: "One journey — two extraordinary worlds! Together we will discover two of the world's most fascinating countries — Japan and China. Here, futuristic technology meets millennia-old traditions, and modern metropolises give way to ancient temples and breathtaking scenery. New flavors, remarkable discoveries, and unforgettable cultural encounters await!"
       },
       stops: {
         hy: [
-          { name: "🗼 Տոկիո", desc: "նեոնային փողոցներ, Սիբույա խաչմերուկ, Շինջուկու և Ասակուսայի հնագույն տաճարը" },
-          { name: "🏯 Օսակա և Կիոտո", desc: "հազարավոր կարմիր տորիի դարպասներ, ավանդական գեյշաների թաղամաս և ճապոնական գաստրոնոմիա" },
-          { name: "🗻 Ֆուջի լեռ", desc: "Ճապոնիայի խորհրդանիշ հանդիսացող ձյունածածկ հրաբխի գեղատեսիլ տեսարանները" },
-          { name: "🐉 Պեկին", desc: "Արգելված քաղաք, Երկնքի տաճար և Չինական մեծ պարիսպ" }
+          { name: "🗼 Տոկիո և Հակոնե", desc: "Շինջուկու Գյոեն, Մեյձի տաճար, Շիբույայի խաչմերուկ, Ասակուսա Սենսոջի և Չուրեյտո պագոդա (Ֆուջիի տեսարաններ)" },
+          { name: "⛩️ Կիոտո, Նառա և Օսակա", desc: "Շինկանսեն գնացք, Կիոմիձու տաճար, Գիոն թաղամաս, Նառայի եղջերուների այգի, Դոտոնբորի և Օսակայի ամրոց" },
+          { name: "🌆 Շանհայ", desc: "Shanghai Tower երկնաքեր, Յույուան դասական պարտեզ, Բունդ առափնյա և նավարկություն Հուանպու գետով" },
+          { name: "🐉 Պեկին", desc: "Չինական մեծ պատ, Տյանանմեն հրապարակ և կայսերական Արգելված քաղաք" }
         ],
         ru: [
-          { name: "🗼 Токио", desc: "неоновые огни, перекресток Сибуя, футуризм Синдзюку и древний храм Асакуса" },
-          { name: "🏯 Осака и Киото", desc: "тысячи ворот тории, кварталы гейш и знаменитая японская кухня" },
-          { name: "🗻 Гора Фудзи", desc: "величественный символ Японии и живописные горные озера" },
-          { name: "🐉 Пекин", desc: "Запретный город, Храм Неба и Великая Китайская стена" }
+          { name: "🗼 Токио и Хаконе", desc: "парк Синдзюку-Гёэн, храм Мэйдзи, перекресток Сибуя, Сэнсо-дзи в Асакусе и пагода Тюрэйто у Фудзи" },
+          { name: "⛩️ Киото, Нара и Осака", desc: "поезд Синкансэн, храм Киёмидзу-дэра, квартал Гион, парк оленей в Наре, Дотонбори и замок Осаки" },
+          { name: "🌆 Шанхай", desc: "башня Shanghai Tower, сад Юйюань, набережная Вайтань и круиз по реке Хуанпу" },
+          { name: "🐉 Пекин", desc: "Великая Китайская стена, площадь Тяньаньмэнь и императорский Запретный город" }
         ],
         en: [
-          { name: "🗼 Tokyo", desc: "neon streets, Shibuya crossing, futuristic Shinjuku, and historic Senso-ji temple" },
-          { name: "🏯 Osaka & Kyoto", desc: "thousands of vermilion torii gates, geisha districts, and iconic street food" },
-          { name: "🗻 Mount Fuji", desc: "breathtaking panoramic views of Japan's sacred snow-capped volcano" },
-          { name: "🐉 Beijing", desc: "the Forbidden City, Temple of Heaven, and the Great Wall" }
+          { name: "🗼 Tokyo & Hakone", desc: "Shinjuku Gyoen, Meiji Shrine, Shibuya Crossing, Asakusa Senso-ji & Chureito Pagoda by Mt. Fuji" },
+          { name: "⛩️ Kyoto, Nara & Osaka", desc: "Shinkansen bullet train, Kiyomizu-dera, Gion district, Nara Deer Park, Dotonbori & Osaka Castle" },
+          { name: "🌆 Shanghai", desc: "Shanghai Tower observation deck, Yu Garden, The Bund & Huangpu River cruise" },
+          { name: "🐉 Beijing", desc: "The Great Wall of China, Tiananmen Square & the Imperial Forbidden City" }
+        ]
+      },
+      accommodation: {
+        hy: "Երկտեղանոց սենյակներ բարձրակարգ հյուրանոցներում։",
+        ru: "Двухместные номера в высококлассных отелях.",
+        en: "Double/twin rooms in high-class hotels."
+      },
+      hotels: [
+        "TOKIO - Sui Akasaka Abest 3*",
+        "KIOTO - Hotel MyStays Kyoto Shijo 4*",
+        "OSAKA - Smile Hotel Premium Osaka Higashishinsaibashi 4*",
+        "SHANGHAI - Courtyard by Marriott Sizang 4*",
+        "BEIJING - Holiday Inn 4*"
+      ],
+      included: {
+        hy: [
+          "Միջազգային թռիչքներ՝ ըստ երթուղու",
+          "Թռիչք Օսակայից Շանհայ",
+          "Ճապոնիայի մուտքի վիզա և քաղաքային էքսկուրսիա Դոհայում",
+          "Կացություն բարձրակարգ հյուրանոցներում (երկտեղանոց սենյակներ)",
+          "Ամենօրյա նախաճաշ և 5 ընթրիք՝ ըստ ծրագրի",
+          "Անհատական տրանսֆերներ օդանավակայաններից և երկաթուղային կայարաններից",
+          "Հարմարավետ անհատական ավտոբուս էքսկուրսիաների համար",
+          "Շինկանսեն գերարագ գնացք (Միսիմա/Օդավարա – Կիոտո)",
+          "Գերարագ գնացք Շանհայից Պեկին",
+          "Էքսկուրսիաներ ուղեկցորդով և մուտքի տոմսեր ծրագրով ներառված տեսարժան վայրերի համար",
+          "Պրոֆեսիոնալ ռուսախոս տեղացի գիդեր",
+          "Խմբին ուղեկցող հայախոս տուր-ղեկավար"
+        ],
+        ru: [
+          "Международные авиаперелеты по маршруту",
+          "Перелет из Осаки в Шанхай",
+          "Виза в Японию и городская экскурсия в Дохе",
+          "Проживание в высококлассных отелях (двухместные номера)",
+          "Ежедневные завтраки и 5 ужинов по программе",
+          "Индивидуальные трансферы из/в аэропорты и вокзалы",
+          "Комфортабельный индивидуальный автобус для экскурсий",
+          "Скоростной поезд Синкансэн до Киото",
+          "Высокоскоростной поезд из Шанхая в Пекин",
+          "Экскурсии с гидом и входные билеты по программе",
+          "Профессиональные русскоязычные местные гиды",
+          "Армяноязычный тур-лидер, сопровождающий группу"
+        ],
+        en: [
+          "International flights according to the itinerary",
+          "Flight from Osaka to Shanghai",
+          "Japan entry visa and Doha city excursion included",
+          "Accommodation in quality hotels (double/twin rooms)",
+          "Daily breakfast and 5 dinners per itinerary",
+          "Private airport and railway station transfers",
+          "Comfortable private coach for excursions",
+          "Shinkansen bullet train to Kyoto",
+          "High-speed train from Shanghai to Beijing",
+          "Guided tours and entrance tickets to all scheduled attractions",
+          "Professional Russian-speaking local guides",
+          "Armenian-speaking tour leader accompanying the group"
+        ]
+      },
+      notIncluded: {
+        hy: [
+          "Անձնական ծախսեր և ծրագրից դուրս ճաշեր"
+        ],
+        ru: [
+          "Личные расходы и обеды вне программы"
+        ],
+        en: [
+          "Personal expenses and lunches outside the program"
         ]
       },
       price: "€ 2,800",
       img: "/images/tours/japan_china.jpg"
     }
   ];
+
   window.__tourTranslationsData = tourTranslations;
   const tourCards = document.querySelectorAll('.framer-jws0bp-container');
   if (tourCards.length >= 4) {
@@ -3560,6 +4140,25 @@ function enforceCustomAssets() {
 
       const daysEl = card.querySelector('.framer-vw22ea p');
       if (daysEl) daysEl.textContent = data.days[activeL] || data.days.hy;
+
+      // Hide "From", "$", and "/ Per Person" so only clean price (e.g. € 1,850) shows, like grouptour.am
+      const fromEl = card.querySelector('.framer-1yu0qul');
+      if (fromEl) fromEl.style.display = 'none';
+      const dollarEl = card.querySelector('.framer-1s310j5');
+      if (dollarEl) dollarEl.style.display = 'none';
+      const perPersonEl = card.querySelector('.framer-11v0qx6');
+      if (perPersonEl) perPersonEl.style.display = 'none';
+
+      const priceLabelRow = card.querySelector('.framer-heo9w7');
+      if (priceLabelRow) {
+        let costLbl = priceLabelRow.querySelector('.mnt-clean-cost-lbl');
+        if (!costLbl) {
+          costLbl = document.createElement('span');
+          costLbl.className = 'mnt-clean-cost-lbl';
+          priceLabelRow.insertBefore(costLbl, priceLabelRow.firstChild);
+        }
+        costLbl.textContent = activeL === 'hy' ? 'Արժեք՝' : (activeL === 'ru' ? 'Стоимость:' : 'Price:');
+      }
 
       const priceEl = card.querySelector('.framer-ihwm3f h6');
       if (priceEl) priceEl.textContent = data.price;
@@ -3762,6 +4361,14 @@ function enforceCustomAssets() {
 
 // Modal control
 function openMyNextTripModal(mode, prefill) {
+  if (mode === 'group') {
+    openGroupTourModal(prefill && prefill.dest ? prefill.dest : '');
+    return;
+  }
+  if (mode === 'visa') {
+    openVisaConsultationModal();
+    return;
+  }
   const modal = document.getElementById('mnt-modal-wrap');
   if (modal) {
     const lang = (typeof currentAppLang !== 'undefined') ? currentAppLang : 'hy';

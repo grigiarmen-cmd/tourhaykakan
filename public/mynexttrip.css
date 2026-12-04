@@ -3416,13 +3416,20 @@ h1.framer-styles-preset-xmzh8q,
   font-size: 17px !important;
 }
 
+.mnt-clean-cost-lbl {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  margin-right: 4px !important;
+}
+
 .mnt-tour-meta-row {
   display: flex !important;
   flex-direction: column !important;
   gap: 8px !important;
   margin-top: auto !important;
   padding-top: 10px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-top: 1px solid #e2e8f0 !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -3433,11 +3440,11 @@ h1.framer-styles-preset-xmzh8q,
   gap: 6px !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
-  color: #38bdf8 !important;
-  background: rgba(14, 165, 233, 0.14) !important;
+  color: #0369a1 !important;
+  background: #e0f2fe !important;
   padding: 5px 10px !important;
   border-radius: 8px !important;
-  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  border: 1px solid #bae6fd !important;
   width: fit-content !important;
   flex-shrink: 0 !important;
   height: 30px !important;
@@ -3448,14 +3455,14 @@ h1.framer-styles-preset-xmzh8q,
   display: flex !important;
   align-items: flex-start !important;
   gap: 6px !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  color: #e2e8f0 !important;
-  background: rgba(255, 255, 255, 0.08) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  background: #f1f5f9 !important;
   padding: 6px 10px !important;
   border-radius: 8px !important;
   line-height: 1.35 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid #cbd5e1 !important;
   height: 56px !important;
   min-height: 56px !important;
   max-height: 56px !important;
@@ -3466,6 +3473,7 @@ h1.framer-styles-preset-xmzh8q,
 .mnt-tour-route-badge svg {
   flex-shrink: 0 !important;
   margin-top: 2px !important;
+  color: #0284c7 !important;
 }
 
 .mnt-tour-route-text {
@@ -3674,4 +3682,264 @@ h1.framer-styles-preset-xmzh8q,
 
 .mnt-tour-stop-item strong {
   color: #0369a1 !important;
+}
+
+/* Readable Tour Detail Modal Badges, Meta Pills, Highlights, Hotels, Included/Excluded */
+.mnt-tour-modal-date-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #0369a1 !important;
+  background: #e0f2fe !important;
+  padding: 6px 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid #bae6fd !important;
+}
+
+.mnt-tour-modal-route-box {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #0f172a !important;
+  background: #f1f5f9 !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid #cbd5e1 !important;
+  line-height: 1.45 !important;
+  margin-bottom: 14px !important;
+}
+
+.mnt-tour-modal-route-box svg {
+  flex-shrink: 0 !important;
+  margin-top: 2px !important;
+}
+
+.mnt-tour-meta-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-bottom: 16px !important;
+}
+
+.mnt-tour-info-pill {
+  font-size: 12.5px !important;
+  color: #1e293b !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 6px 11px !important;
+  border-radius: 8px !important;
+  line-height: 1.35 !important;
+}
+
+.mnt-tour-info-pill strong {
+  color: #0369a1 !important;
+}
+
+.mnt-tour-highlight-box {
+  background: #eff6ff !important;
+  border: 1.5px solid #bfdbfe !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  margin: 14px 0 18px 0 !important;
+}
+
+.mnt-tour-check-list,
+.mnt-tour-inc-list,
+.mnt-tour-exc-list,
+.mnt-tour-hotels-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 18px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.mnt-tour-check-list li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #1e3a8a !important;
+  line-height: 1.5 !important;
+}
+
+.mnt-tour-check-list .hl-dot {
+  color: #0284c7 !important;
+  flex-shrink: 0 !important;
+}
+
+.mnt-tour-accom-box {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  margin-bottom: 16px !important;
+}
+
+.mnt-tour-hotels-list li {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 3px solid #16a34a !important;
+  padding: 9px 14px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  color: #0f172a !important;
+}
+
+.mnt-tour-inc-list li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 9px !important;
+  font-size: 13.5px !important;
+  color: #1e293b !important;
+  background: #f0fdf4 !important;
+  border: 1px solid #bbf7d0 !important;
+  padding: 8px 12px !important;
+  border-radius: 9px !important;
+  line-height: 1.45 !important;
+}
+
+.mnt-tour-inc-list .inc-check {
+  color: #16a34a !important;
+  font-weight: 900 !important;
+  flex-shrink: 0 !important;
+}
+
+.mnt-tour-exc-list li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 9px !important;
+  font-size: 13.5px !important;
+  color: #7f1d1d !important;
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  padding: 8px 12px !important;
+  border-radius: 9px !important;
+  line-height: 1.45 !important;
+}
+
+.mnt-tour-exc-list .exc-cross {
+  color: #ef4444 !important;
+  font-weight: 900 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Dedicated Group Tour Inquiry Modal */
+#mnt-group-modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1000001;
+  display: none;
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow-y: auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+#mnt-group-modal-wrap.active {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  animation: mntFadeIn 0.25s ease both;
+}
+
+.mnt-group-modal-card {
+  max-width: 560px !important;
+  width: 100% !important;
+}
+
+.mnt-group-form-header {
+  padding: 20px 26px 8px 26px;
+  text-align: center;
+}
+
+.mnt-group-form-header h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 8px 0;
+}
+
+.mnt-group-form-header p {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mnt-group-form-body {
+  padding: 16px 26px 26px 26px;
+}
+
+.mnt-group-fields-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mnt-group-pill-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 2px 14px;
+  transition: all 0.2s ease;
+}
+
+.mnt-group-pill-input:focus-within {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.mnt-group-pill-highlighted {
+  background: #e8f4fd !important;
+  border-color: #93c5fd !important;
+}
+
+.mnt-group-pill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mnt-group-pill-input input,
+.mnt-group-pill-input select,
+.mnt-group-pill-input textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #0f172a;
+  padding: 12px 0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.mnt-group-pill-input textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+.mnt-group-pill-input select {
+  cursor: pointer;
 }
