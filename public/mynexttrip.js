@@ -18,7 +18,6 @@ function openTourDetailModal(index) {
   const btnLabel = curL === 'hy' ? 'Ուղարկել հայտը' : (curL === 'ru' ? 'Отправить заявку' : 'Send an Inquiry');
   const routeLabel = curL === 'hy' ? 'Երթուղի' : (curL === 'ru' ? 'Маршрут' : 'Route');
   const aboutLabel = curL === 'hy' ? 'Շրջագայության մասին' : (curL === 'ru' ? 'О путешествии' : 'About the Tour');
-  const stopsLabel = curL === 'hy' ? 'Հիմնական կանգառներ' : (curL === 'ru' ? 'Ключевые остановки' : 'Key Stops');
   const incLabel = curL === 'hy' ? 'Արժեքի մեջ ներառված է' : (curL === 'ru' ? 'В стоимость включено' : 'Included in the Price');
   const excLabel = curL === 'hy' ? 'Արժեքի մեջ ներառված չէ' : (curL === 'ru' ? 'В стоимость не включено' : 'Not Included in the Price');
   const hlLabel = curL === 'hy' ? 'Առանձնահատկություններ (Highlights)' : (curL === 'ru' ? 'Особенности (Highlights)' : 'Highlights');
@@ -31,17 +30,6 @@ function openTourDetailModal(index) {
     <div class="mnt-tour-meta-pills">
       ${metaPillsList.map(m => `<span class="mnt-tour-info-pill"><strong>${m.label}:</strong> ${m.val}</span>`).join('')}
     </div>
-  ` : '';
-
-  const stopsList = (data.stops && data.stops[curL]) ? data.stops[curL] : (data.stops ? data.stops.hy : []);
-  const stopsHtml = stopsList.length ? `
-    <h4 class="mnt-tour-section-heading">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      ${stopsLabel}
-    </h4>
-    <ul class="mnt-tour-stops-list">
-      ${stopsList.map(s => `<li class="mnt-tour-stop-item"><div><strong>${s.name}</strong> — ${s.desc}</div></li>`).join('')}
-    </ul>
   ` : '';
 
   const highlightsList = (data.highlights && data.highlights[curL]) ? data.highlights[curL] : (data.highlights ? data.highlights.hy : []);
@@ -130,7 +118,6 @@ function openTourDetailModal(index) {
           <p class="mnt-tour-rich-desc">${data.intro[curL] || data.intro.hy}</p>
 
           ${highlightsHtml}
-          ${stopsHtml}
           ${accomHtml}
           ${hotelsHtml}
           ${incHtml}
