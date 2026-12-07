@@ -3326,6 +3326,171 @@ function translateAllFramerHeadings(lang) {
       el.textContent = list[idx % 3];
     }
   });
+
+  // FAQ Questions & Answers automatic translation (HY / RU / EN)
+  translateFaqItems(activeLangKey);
+}
+
+const faqTranslations = [
+  {
+    q: {
+      en: "What type of trips do you offer?",
+      ru: "Какие виды туров вы предлагаете?",
+      hy: "Ի՞նչ տեսակի ճամփորդություններ եք առաջարկում:"
+    },
+    a: {
+      en: "We offer curated group trips and customized individual travel across international destinations.",
+      origEn: "We offer curated group trips, experiential travel across domestic and international destinations.",
+      ru: "Мы предлагаем продуманные групповые туры и индивидуальные путешествия по международным направлениям.",
+      hy: "Մենք առաջարկում ենք կազմակերպված խմբային տուրեր և անհատական ճամփորդություններ միջազգային ուղղություններով:"
+    }
+  },
+  {
+    q: {
+      en: "Do you handle flights and visas?",
+      ru: "Вы занимаетесь авиабилетами и визами?",
+      hy: "Դուք զբաղվո՞ւմ եք ավիատոմսերով և վիզաներով:"
+    },
+    a: {
+      en: "Flights and visas are not always included by default, but we provide complete guidance and assistance.",
+      origEn: "Flights and visas are not always included by default, but we provide complete guidance and assistance.",
+      ru: "Авиабилеты и визы не всегда включены по умолчанию, но мы предоставляем полную поддержку и сопровождение по их оформлению.",
+      hy: "Ավիատոմսերն ու վիզաները միշտ չէ, որ ներառված են արժեքի մեջ, սակայն մենք տրամադրում ենք ամբողջական խորհրդատվություն և աջակցություն:"
+    }
+  },
+  {
+    q: {
+      en: "How do I book a trip?",
+      ru: "Как забронировать тур?",
+      hy: "Ինչպե՞ս ամրագրել տուր:"
+    },
+    a: {
+      en: "You can book by submitting an inquiry through our website. Our team will guide you through the process and confirm.",
+      origEn: "You can book by submitting an inquiry through our website. Our team will guide you through the process and confirm.",
+      ru: "Вы можете забронировать тур, отправив заявку через наш сайт. Наша команда проведет вас через весь процесс и подтвердит бронь.",
+      hy: "Կարող եք ամրագրել՝ ուղարկելով հայտ մեր կայքի միջոցով: Մեր թիմը կկապվի Ձեզ հետ, կուղղորդի բոլոր քայլերում և կհաստատի ամրագրումը:"
+    }
+  },
+  {
+    q: {
+      en: "What payment options are available?",
+      ru: "Какие способы оплаты доступны?",
+      hy: "Վճարման ի՞նչ տարբերակներ են հասանելի:"
+    },
+    a: {
+      en: "We offer flexible payment options depending on the trip. Details are shared during the booking process.",
+      origEn: "We offer flexible payment options depending on the trip. Details are shared during the booking process.",
+      ru: "Мы предлагаем гибкие способы оплаты в зависимости от выбранного тура. Все детали предоставляются при бронировании.",
+      hy: "Մենք առաջարկում ենք վճարման ճկուն տարբերակներ՝ կախված տուրից: Մանրամասները ներկայացվում են ամրագրման ընթացքում:"
+    }
+  },
+  {
+    q: {
+      en: "Are your trips suitable for solo travelers?",
+      ru: "Подходят ли ваши туры для соло-путешественников?",
+      hy: "Ձեր տուրերը հարմա՞ր են միայնակ ճամփորդողների համար:"
+    },
+    a: {
+      en: "Absolutely! Many of our trips are designed to be solo-friendly.",
+      origEn: "Absolutely, Many of our trips are designed to solo-friendly.",
+      ru: "Конечно! Многие наши туры идеально подходят для тех, кто путешествует в одиночку.",
+      hy: "Անկասկած: Մեր տուրերից շատերը հիանալի հարմարեցված են նաև միայնակ ճամփորդողների համար:"
+    }
+  },
+  {
+    q: {
+      en: "Will there be on-ground support during the trip?",
+      ru: "Будет ли поддержка на месте во время поездки?",
+      hy: "Ճամփորդության ընթացքում աջակցություն լինո՞ւմ է:"
+    },
+    a: {
+      en: "Yes. Our trips are supported by experienced trip leads & partners to ensure smooth coordination and assistance.",
+      origEn: "Yes. Our trips are supported by experienced trip leads & partners to ensure smooth coordination and assistance.",
+      ru: "Да. Наши туры сопровождаются опытными руководителями групп и партнерами для четкой координации и комфорта.",
+      hy: "Այո: Մեր տուրերն ուղեկցվում են փորձառու խմբավարների և գործընկերների կողմից՝ ապահովելով սահուն կազմակերպում և աջակցություն:"
+    }
+  },
+  {
+    q: {
+      en: "What is included in the trip cost?",
+      ru: "Что включено в стоимость тура?",
+      hy: "Ի՞նչ է ներառված տուրի արժեքի մեջ:"
+    },
+    a: {
+      en: "Inclusions vary by trip but typically cover accommodation, selected meals, local transport, and guided experiences.",
+      origEn: "Inclusions vary by trip but typically cover accommodation, selected meals, local transport, guided experiences,.",
+      ru: "Наполнение зависит от тура, но обычно включает проживание, выбранное питание, местный трансфер и экскурсии с гидом.",
+      hy: "Ներառված ծառայությունները տարբեր են՝ կախված տուրից, սակայն սովորաբար ներառում են հյուրանոց, ընտրված սնունդ, տրանսֆերներ և էքսկուրսիաներ:"
+    }
+  },
+  {
+    q: {
+      en: "Is travel insurance mandatory?",
+      ru: "Обязательна ли туристическая страховка?",
+      hy: "Ճամփորդական ապահովագրությունը պարտադի՞ր է:"
+    },
+    a: {
+      en: "While not always mandatory, we strongly recommend travel insurance for a safe and stress-free journey.",
+      origEn: "While not always mandatory, we strongly recommend travel insurance for a safe and stress-free journey.",
+      ru: "Хотя она не всегда обязательна, мы настоятельно рекомендуем оформить страховку для безопасного и спокойного путешествия.",
+      hy: "Թեև միշտ չէ, որ պարտադիր է, մենք խստորեն խորհուրդ ենք տալիս ունենալ ճամփորդական ապահովագրություն՝ անվտանգ և հանգիստ ուղևորության համար:"
+    }
+  }
+];
+
+function translateFaqItems(lang) {
+  const activeL = lang || (typeof currentAppLang !== 'undefined' ? currentAppLang : 'hy');
+
+  const cards = document.querySelectorAll('.framer-JqzO2');
+  cards.forEach(card => {
+    // Hook click once so expanding/collapsing dynamically re-translates the newly mounted answer
+    if (!card.__mntFaqHooked) {
+      card.__mntFaqHooked = true;
+      card.addEventListener('click', () => {
+        setTimeout(() => translateFaqItems(typeof currentAppLang !== 'undefined' ? currentAppLang : 'hy'), 30);
+        setTimeout(() => translateFaqItems(typeof currentAppLang !== 'undefined' ? currentAppLang : 'hy'), 160);
+      });
+    }
+
+    // Translate Question
+    const qEl = card.querySelector('[data-framer-name="Question"] h5, .framer-1dbgwat h5');
+    if (qEl) {
+      const qTxt = qEl.textContent.trim();
+      const matchedItem = faqTranslations.find(item =>
+        qTxt === item.q.en || qTxt === item.q.ru || qTxt === item.q.hy
+      );
+      if (matchedItem) {
+        const targetQ = matchedItem.q[activeL] || matchedItem.q.hy;
+        if (qEl.textContent.trim() !== targetQ) {
+          qEl.textContent = targetQ;
+        }
+        // Store index on card so answer can always be matched even if Framer re-renders it
+        card.dataset.mntFaqIdx = String(faqTranslations.indexOf(matchedItem));
+      }
+    }
+
+    // Translate Answer (inside any <p> in the card)
+    const pEls = card.querySelectorAll('p');
+    pEls.forEach(pEl => {
+      const pTxt = pEl.textContent.trim();
+      if (!pTxt) return;
+      let matchedItem = null;
+      if (card.dataset.mntFaqIdx !== undefined) {
+        matchedItem = faqTranslations[Number(card.dataset.mntFaqIdx)];
+      }
+      if (!matchedItem) {
+        matchedItem = faqTranslations.find(item =>
+          pTxt === item.a.en || pTxt === item.a.origEn || pTxt === item.a.ru || pTxt === item.a.hy
+        );
+      }
+      if (matchedItem) {
+        const targetA = matchedItem.a[activeL] || matchedItem.a.hy;
+        if (pEl.textContent.trim() !== targetA) {
+          pEl.textContent = targetA;
+        }
+      }
+    });
+  });
 }
 
 
