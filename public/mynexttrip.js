@@ -3288,6 +3288,14 @@ function translateAllFramerHeadings(lang) {
       hy: 'Բացահայտեք ըստ տպավորությունների',
       ru: 'Исследуйте по впечатлениям',
       en: 'Explore by Experience'
+    },
+    // 8. CTA Banner: Turn Your Travel Dreams Into Reality
+    {
+      selector: '.framer-1aywldh h3, .framer-8necn2 h3',
+      matchText: 'travel dreams',
+      hy: 'Ձեր ճամփորդական երազանքները վերածեք իրականության',
+      ru: 'Воплотите свои мечты о путешествиях в реальность',
+      en: 'Turn Your Travel Dreams Into Reality'
     }
   ];
 
