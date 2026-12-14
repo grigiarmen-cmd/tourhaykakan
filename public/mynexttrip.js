@@ -1647,14 +1647,14 @@ window.__contactSectionTexts = {
   hy: {
     tag: "Կապ",
     title: "Կապը մեզ հետ",
-    sub: "Մենք միշտ պատրաստ ենք պատասխանել ձեր հարցերին և օգնել կազմակերպել ձեր հաջորդ ճամփորդությունը:",
+    sub: "Մենք միշտ պատրաստ ենք պատասխանել Ձեր հարցերին և օգնել կազմակերպել Ձեր հաջորդ ճամփորդությունը:",
     phoneLabel: "Հեռախոս",
     phoneValue: "+374 77 225678",
     phoneHint: "077 225678",
     phoneHref: "tel:+37477225678",
     emailLabel: "Էլ. փոստ",
     emailValue: "info@mynexttrip.am",
-    emailHint: "Գրեք մեզ ձեր հարցումները ցանկացած ժամանակ",
+    emailHint: "Գրեք մեզ Ձեր հարցումները ցանկացած ժամանակ",
     instaLabel: "Instagram",
     instaValue: "@my.next_trip",
     instaHint: "Հետևեք մեր նոր առաջարկներին և ակցիաներին",
@@ -2112,14 +2112,14 @@ const websiteTranslations = {
     aboutTitle: "Իմաստալից տպավորություններ, մտածված ստեղծված",
     aboutDesc: "Մենք կազմակերպում ենք ուղևորություններ, որոնք միավորում են հիասքանչ ուղղություններ, իսկական փորձառություններ և խնամքով մտածված մանրուքներ:",
     discoverStory: "Մեր պատմությունը",
-    chooseStyle: "Ընտրեք ձեր կատարյալ հանգստի ոճը",
+    chooseStyle: "Ընտրեք Ձեր կատարյալ հանգստի ոճը",
     expWorld: "Բացահայտեք աշխարհի ամենահայտնի ուղղությունները",
     destRomance: "Ռոմանտիկա, մշակույթ և անսահման հմայք",
     packagesTitle: "Տուրեր յուրաքանչյուր ճանապարհորդական ոճի համար",
     viewPackages: "Դիտել տուրերը",
-    exploreMore: "Ավելի շատ տուրեր են սպասում ձեզ",
+    exploreMore: "Ավելի շատ տուրեր են սպասում Ձեզ",
     includedTag: "Ինչ է ներառված",
-    includedTitle: "Այն ամենը, ինչ անհրաժեշտ է ձեր հանգստի համար",
+    includedTitle: "Այն ամենը, ինչ անհրաժեշտ է Ձեր հանգստի համար",
     accTitle: "Հյուրանոցներ",
     accDesc: "Հարմարավետ և բարձրակարգ հյուրանոցներ լավագույն վայրերում:",
     expTitle: "Տեղական տպավորություններ",
@@ -2129,7 +2129,7 @@ const websiteTranslations = {
     howWorksTag: "Ինչպես ենք աշխատում",
     howWorksTitle: "Երեք պարզ քայլ դեպի երազանքի ճանապարհորդություն",
     step1Title: "01 - Ընտրեք ուղղությունը",
-    step1Desc: "Ընտրեք ձեր նախընտրած երկիրը, ոճը և ծրագիրը:",
+    step1Desc: "Ընտրեք Ձեր նախընտրած երկիրը, ոճը և ծրագիրը:",
     step2Title: "02 - Մենք կհոգանք մնացածը",
     step2Desc: "Ավիատոմսեր, հյուրանոցներ, անհատական էքսկուրսիաներ:",
     step3Title: "03 - Վայելեք հանգիստը",
@@ -2142,11 +2142,11 @@ const websiteTranslations = {
     reviewAuthor: "— Ալեքսանդր և Ելենա Ս., Անհատական տուր",
     faqTag: "Հաճախ տրվող հարցեր",
     faqTitle: "Այն ամենը, ինչ պետք է իմանալ նախքան մեկնելը",
-    footerTitle: "Իրականացրեք ձեր ճանապարհորդական երազանքները",
+    footerTitle: "Իրականացրեք Ձեր ճանապարհորդական երազանքները",
     footerDesc: "Առաջին մտքից մինչև վերջին մանրուք՝ մենք ստեղծում ենք հիշողություններ ողջ կյանքի համար:",
     modal: {
       title: "Անհատական տուրի հարցում",
-      subtitle: "Նշեք ձեր նախընտրությունները, և մենք կգտնենք ձեզ համապատասխան տարբերակներ:",
+      subtitle: "Նշեք Ձեր նախընտրությունները, և մենք կգտնենք Ձեզ համապատասխան տարբերակներ:",
       back: "Հետ վերադառնալ",
       step1: "Ճանապարհորդության տվյալներ",
       step2: "Կոնտակտային տվյալներ",
@@ -2168,7 +2168,7 @@ const websiteTranslations = {
       notes: "Լրացուցիչ ցանկություններ / մեկնաբանություններ",
       notesPh: "Օրինակ՝ նախընտրում եմ ծովափնյա հանգիստ, հետաքրքրված եմ էքսկուրսիաներով...",
       name: "Անուն Ազգանուն *",
-      namePh: "Մուտքագրեք ձեր անունը",
+      namePh: "Մուտքագրեք Ձեր անունը",
       phone: "Հեռախոսահամար *",
       phonePh: "+374 99 000000",
       email: "Էլ. հասցե *",
@@ -2176,9 +2176,9 @@ const websiteTranslations = {
       call: "Հեռախոսազանգ",
       whatsapp: "WhatsApp",
       securityTitle: "Ձեր տվյալները անվտանգ են",
-      securityDesc: "Մենք չենք փոխանցում ձեր անձնական տվյալները երրորդ կողմերին:",
+      securityDesc: "Մենք չենք փոխանցում Ձեր անձնական տվյալները երրորդ կողմերին:",
       submitBtn: "Ուղարկել հարցումը",
-      successMsg: "Ձեր հարցումը հաջողությամբ ուղարկվեց: Մեր մասնագետը շուտով կկապվի ձեզ հետ:"
+      successMsg: "Ձեր հարցումը հաջողությամբ ուղարկվեց: Մեր մասնագետը շուտով կկապվի Ձեզ հետ:"
     }
   }
 };
@@ -2230,12 +2230,12 @@ const phraseMappings = [
 {
   "en": "Simple steps to your next journey",
   "ru": "Простые шаги к вашему следующему путешествию",
-  "hy": "Պարզ քայլեր դեպի ձեր հաջորդ ճամփորդությունը"
+  "hy": "Պարզ քայլեր դեպի Ձեր հաջորդ ճամփորդությունը"
 },
 {
   "en": "Simple Steps To Your Next Journey",
   "ru": "Простые шаги к вашему следующему путешествию",
-  "hy": "Պարզ քայլեր դեպի ձեր հաջորդ ճամփորդությունը"
+  "hy": "Պարզ քայլեր դեպի Ձեր հաջորդ ճամփորդությունը"
 },
 {
   "en": "Explore by Experience",
@@ -2455,7 +2455,7 @@ const phraseMappings = [
   {
     en: "Choose Your Perfect Travel Style",
     ru: "Выберите ваш идеальный стиль отдыха",
-    hy: "Ընտրեք ձեր կատարյալ հանգստի ոճը"
+    hy: "Ընտրեք Ձեր կատարյալ հանգստի ոճը"
   },
   {
     en: "Camping & Outdoor",
@@ -2525,7 +2525,7 @@ const phraseMappings = [
   {
     en: "Explore more journeys waiting for you",
     ru: "Еще больше увлекательных маршрутов ждет вас",
-    hy: "Ավելի շատ տուրեր են սպասում ձեզ"
+    hy: "Ավելի շատ տուրեր են սպասում Ձեզ"
   },
   {
     en: "What’s included",
@@ -2535,7 +2535,7 @@ const phraseMappings = [
   {
     en: "Everything You Need For Your Next Journey",
     ru: "Все необходимое для вашего отдыха",
-    hy: "Այն ամենը, ինչ անհրաժեշտ է ձեր հանգստի համար"
+    hy: "Այն ամենը, ինչ անհրաժեշտ է Ձեր հանգստի համար"
   },
   {
     en: "Accommodation",
@@ -2585,7 +2585,7 @@ const phraseMappings = [
   {
     en: "Choose your destination, travel style and the experiences you love.",
     ru: "Укажите страну, даты и ваши пожелания.",
-    hy: "Ընտրեք ձեր նախընտրած երկիրը, ոճը և ծրագիրը:"
+    hy: "Ընտրեք Ձեր նախընտրած երկիրը, ոճը և ծրագիրը:"
   },
   {
     en: "We handle the details",
@@ -2650,7 +2650,7 @@ const phraseMappings = [
   {
     en: "Turn Your Travel Dreams Into Reality",
     ru: "Воплотите мечты о путешествиях в реальность",
-    hy: "Իրականացրեք ձեր ճանապարհորդական երազանքները"
+    hy: "Իրականացրեք Ձեր ճանապարհորդական երազանքները"
   },
   {
     en: "From the first idea to the final detail, we design journeys you’ll remember forever.",
@@ -2707,7 +2707,7 @@ const phraseMappings = [
 window.__heroSearchTranslations = {
   hy: {
     title: 'Ձեր հաջորդ ճանապարհորդությունը սկսվում է այստեղից',
-    subtitle: 'Գտեք ձեր նախընտրած ուղղությունը, ամսաթվերը և ուղևորների քանակը',
+    subtitle: 'Գտեք Ձեր նախընտրած ուղղությունը, ամսաթվերը և ուղևորների քանակը',
     destLabel: 'Ուղղություն',
     destPlaceholder: 'Ուր եք ցանկանում մեկնել',
     destOptions: [
@@ -3302,7 +3302,7 @@ function translateAllFramerHeadings(lang) {
     {
       selector: '[data-framer-name="Choose your style"] h2, .framer-1a9y67u h2, h2.framer-1nnsewm',
       matchText: 'travel style',
-      hy: 'Ընտրեք ձեր կատարյալ հանգստի ոճը',
+      hy: 'Ընտրեք Ձեր կատարյալ հանգստի ոճը',
       ru: 'Выберите ваш идеальный стиль отдыха',
       en: 'Choose your perfect travel style'
     },
@@ -3340,7 +3340,7 @@ function translateAllFramerHeadings(lang) {
     {
       selector: '[data-framer-name="Features"] h2, [data-framer-name="What’s Included"] h2, .framer-5718fu h2',
       matchText: 'next journey',
-      hy: 'Այն ամենը, ինչ անհրաժեշտ է ձեր հանգստի համար',
+      hy: 'Այն ամենը, ինչ անհրաժեշտ է Ձեր հանգստի համար',
       ru: 'Все необходимое для вашего отдыха',
       en: 'Everything you need for your next journey'
     },
@@ -3355,7 +3355,7 @@ function translateAllFramerHeadings(lang) {
     {
       selector: '[data-framer-name="How it Works"] h2, [data-framer-name="How It Works"] h2, .framer-1a48c90 h2',
       matchText: 'next journey',
-      hy: 'Պարզ քայլեր դեպի ձեր հաջորդ ճամփորդությունը',
+      hy: 'Պարզ քայլեր դեպի Ձեր հաջորդ ճամփորդությունը',
       ru: 'Простые шаги к вашему следующему путешествию',
       en: 'Simple steps to your next journey'
     },
@@ -3370,7 +3370,7 @@ function translateAllFramerHeadings(lang) {
     {
       selector: '[data-framer-name="Blogs"] h2, .framer-53llfx h2',
       matchText: 'next travel journey',
-      hy: 'Ոգեշնչում և խորհուրդներ ձեր հաջորդ ճամփորդության համար',
+      hy: 'Ոգեշնչում և խորհուրդներ Ձեր հաջորդ ճամփորդության համար',
       ru: 'Вдохновение и советы для вашего следующего путешествия',
       en: 'Inspiration and tips for your next travel journey'
     },
@@ -4054,7 +4054,7 @@ function enforceCustomAssets() {
         ]
       },
       intro: {
-        hy: "🌸 Գարունը Չինաստանում | Մարտի 25-ից ապրիլի 7-ը, 2027 թ. | 14-օրյա խմբային տուր։ Պատկերացրեք՝ մի օր ձեր առջև Չինական մեծ պատն է, մի քանի օր անց՝ ամպերի միջից բարձրացող ժայռերը, իսկ երեկոյան զբոսնում եք հնագույն քաղաքի նրբանցքներով՝ ջրվեժի ձայնի ներքո։ Այս գարնանը բացահայտեք Չինաստանի վեց տարբեր դեմքերը՝ կայսերական Պեկինից մինչև նեոնային Չունցին ու պանդաների Չենդու։ 🇨🇳",
+        hy: "🌸 Գարունը Չինաստանում | Մարտի 25-ից ապրիլի 7-ը, 2027 թ. | 14-օրյա խմբային տուր։ Պատկերացրեք՝ մի օր Ձեր առջև Չինական մեծ պատն է, մի քանի օր անց՝ ամպերի միջից բարձրացող ժայռերը, իսկ երեկոյան զբոսնում եք հնագույն քաղաքի նրբանցքներով՝ ջրվեժի ձայնի ներքո։ Այս գարնանը բացահայտեք Չինաստանի վեց տարբեր դեմքերը՝ կայսերական Պեկինից մինչև նեոնային Չունցին ու պանդաների Չենդու։ 🇨🇳",
         ru: "🌸 Весна в Китае | 25 марта – 7 апреля 2027 г. | 14-дневный групповой тур. Представьте: один день перед вами Великая Китайская стена, через пару дней — парящие среди облаков скалы, а вечером вы гуляете по улочкам древнего города под шум водопада. Откройте шесть граней Китая — от императорского Пекина до неонового Чунцина и панд в Чэнду! 🇨🇳",
         en: "🌸 Spring in China | March 25 – April 7, 2027 | 14-day group tour. Imagine standing before the Great Wall one day, gazing at cliff pillars rising out of the clouds a few days later, and strolling ancient lantern-lit alleys over a waterfall at night. Discover six distinct faces of China — from imperial Beijing to neon Chongqing and giant pandas in Chengdu! 🇨🇳"
       },
@@ -4796,7 +4796,7 @@ function renderModalContent() {
   setPh('mnt-input-email', t.emailPh);
 
   setTxt('mnt-step3-title', t.step3);
-  setTxt('mnt-channel-hint', lang === 'hy' ? 'Ընտրեք, թե ինչպես եք ցանկանում, որ մենք կապ հաստատենք ձեզ հետ:' : (lang === 'ru' ? 'Выберите, как с вами связаться:' : 'Choose how you would like us to contact you:'));
+  setTxt('mnt-channel-hint', lang === 'hy' ? 'Ընտրեք, թե ինչպես եք ցանկանում, որ մենք կապ հաստատենք Ձեզ հետ:' : (lang === 'ru' ? 'Выберите, как с вами связаться:' : 'Choose how you would like us to contact you:'));
   setTxt('mnt-channel-call', t.call);
   setTxt('mnt-channel-whatsapp', t.whatsapp);
   setTxt('mnt-channel-email', 'Email');
@@ -4942,7 +4942,7 @@ function initMyNextTrip() {
             <div class="mnt-modal-banner-bg"></div>
             <div class="mnt-modal-banner-content">
               <h2 id="mnt-modal-title">Անհատական տուրի հարցում</h2>
-              <p id="mnt-modal-subtitle">Նշեք ձեր նախընտրությունները, և մենք կգտնենք ձեզ համապատասխան տարբերակներ:</p>
+              <p id="mnt-modal-subtitle">Նշեք Ձեր նախընտրությունները, և մենք կգտնենք Ձեզ համապատասխան տարբերակներ:</p>
             </div>
           </div>
 
@@ -5120,7 +5120,7 @@ function initMyNextTrip() {
                     <label id="mnt-lbl-name">Անուն *</label>
                     <div class="mnt-input-with-icon">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                      <input type="text" id="mnt-input-name" required placeholder="Մուտքագրեք ձեր անունը" />
+                      <input type="text" id="mnt-input-name" required placeholder="Մուտքագրեք Ձեր անունը" />
                     </div>
                   </div>
 
@@ -5141,7 +5141,7 @@ function initMyNextTrip() {
                     <label id="mnt-lbl-email">Email *</label>
                     <div class="mnt-input-with-icon">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                      <input type="email" id="mnt-input-email" required placeholder="Մուտքագրեք ձեր email-ը" />
+                      <input type="email" id="mnt-input-email" required placeholder="Մուտքագրեք Ձեր email-ը" />
                     </div>
                   </div>
 
@@ -5151,7 +5151,7 @@ function initMyNextTrip() {
                     <span id="mnt-step3-title">Նախընտրելի կապի եղանակ</span>
                   </div>
 
-                  <p class="mnt-channel-hint" id="mnt-channel-hint">Ընտրեք, թե ինչպես եք ցանկանում, որ մենք կապ հաստատենք ձեզ հետ:</p>
+                  <p class="mnt-channel-hint" id="mnt-channel-hint">Ընտրեք, թե ինչպես եք ցանկանում, որ մենք կապ հաստատենք Ձեզ հետ:</p>
 
                   <div class="mnt-channels-list">
                     <label class="mnt-channel-option">
@@ -5181,7 +5181,7 @@ function initMyNextTrip() {
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     <div>
                       <strong id="mnt-sec-title">Ձեր տվյալները անվտանգ են</strong>
-                      <p id="mnt-sec-desc">Մենք չենք փոխանցում ձեր անձնական տվյալները երրորդ կողմերին:</p>
+                      <p id="mnt-sec-desc">Մենք չենք փոխանցում Ձեր անձնական տվյալները երրորդ կողմերին:</p>
                     </div>
                   </div>
 
