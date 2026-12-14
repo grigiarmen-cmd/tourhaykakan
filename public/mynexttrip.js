@@ -1036,16 +1036,109 @@ function closeVisaConsultationModal() {
   }
 }
 
+// Shared real delivery helper: sends email to info@mynexttrip.am via FormSubmit AJAX + WhatsApp option
+async function sendMyNextTripInquiry(opts) {
+  const { subject, fields, form, successBox, closeFn, autoOpenWhatsApp } = opts;
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+  const lang = (typeof currentAppLang !== 'undefined') ? currentAppLang : 'hy';
+  const sendingTxt = lang === 'hy' ? 'Ուղարկվում է...' : (lang === 'ru' ? 'Отправка...' : 'Sending...');
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.75';
+    submitBtn.innerHTML = `<span>${sendingTxt}</span>`;
+  }
+
+  // Build WhatsApp pre-filled message
+  const waLines = [subject, ''];
+  Object.entries(fields).forEach(([k, v]) => {
+    if (v && String(v).trim()) waLines.push(`${k}: ${String(v).trim()}`);
+  });
+  const waUrl = 'https://wa.me/37477225678?text=' + encodeURIComponent(waLines.join('\n'));
+
+  try {
+    await fetch('https://formsubmit.co/ajax/info@mynexttrip.am', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false',
+        ...fields
+      })
+    });
+  } catch (err) {
+    console.warn('FormSubmit request warning:', err);
+  }
+
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = '';
+    submitBtn.innerHTML = origBtnHtml;
+  }
+
+  if (successBox) {
+    // Inject quick WhatsApp button inside success box so user can also message directly
+    let waLink = successBox.querySelector('.mnt-success-wa-link');
+    if (!waLink) {
+      waLink = document.createElement('a');
+      waLink.className = 'mnt-success-wa-link';
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:7px 12px;background:#16a34a;color:#fff;border-radius:8px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;';
+      successBox.appendChild(waLink);
+    }
+    waLink.href = waUrl;
+    waLink.textContent = lang === 'hy' ? 'WhatsApp ↗' : (lang === 'ru' ? 'WhatsApp ↗' : 'WhatsApp ↗');
+    successBox.style.display = 'flex';
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  if (autoOpenWhatsApp) {
+    try { window.open(waUrl, '_blank', 'noopener,noreferrer'); } catch (e) {}
+  }
+
+  if (form) form.reset();
+
+  setTimeout(() => {
+    if (closeFn) closeFn();
+    if (successBox) successBox.style.display = 'none';
+  }, 5500);
+}
+
 function handleVisaFormSubmit(e) {
   e.preventDefault();
-  const successBox = document.getElementById('mnt-visa-success-box');
   const form = document.getElementById('mnt-visa-form');
-  if (successBox) successBox.style.display = 'flex';
-  if (form) form.reset();
-  setTimeout(() => {
-    closeVisaConsultationModal();
-    if (successBox) successBox.style.display = 'none';
-  }, 3500);
+  const successBox = document.getElementById('mnt-visa-success-box');
+  if (!form) return;
+
+  const inputs = form.querySelectorAll('input, select, textarea');
+  const pastRadio = form.querySelector('input[name="mnt_visa_past"]:checked');
+  const fields = {
+    'Form Type': 'Visa Assistance Application',
+    'Full Name': (form.querySelector('input[type="text"]') || {}).value || '',
+    'Phone': (form.querySelector('input[type="tel"]') || {}).value || '',
+    'Email': (form.querySelector('input[type="email"]') || {}).value || '-',
+    'Country': (inputs[3] && inputs[3].value) || '',
+    'Visa Type': (inputs[4] && inputs[4].value) || '',
+    'People Count': (inputs[5] && inputs[5].value) || '',
+    'Planned Departure': (document.getElementById('mnt-visa-date-input') || {}).value || '',
+    'Previous Visa': pastRadio ? pastRadio.value : 'No',
+    'Notes': (form.querySelector('textarea') || {}).value || '-'
+  };
+
+  sendMyNextTripInquiry({
+    subject: 'MyNextTrip — New Visa Assistance Request',
+    fields,
+    form,
+    successBox,
+    closeFn: closeVisaConsultationModal,
+    autoOpenWhatsApp: false
+  });
 }
 
 const visaFormTranslations = {
@@ -1518,14 +1611,28 @@ function closeGroupTourModal() {
 
 function handleGroupTourFormSubmit(e) {
   e.preventDefault();
-  const successBox = document.getElementById('mnt-group-success-box');
   const form = document.getElementById('mnt-group-inquiry-form');
-  if (successBox) successBox.style.display = 'flex';
-  if (form) form.reset();
-  setTimeout(() => {
-    closeGroupTourModal();
-    if (successBox) successBox.style.display = 'none';
-  }, 3500);
+  const successBox = document.getElementById('mnt-group-success-box');
+  if (!form) return;
+
+  const telInputs = form.querySelectorAll('input[type="tel"]');
+  const fields = {
+    'Form Type': 'Group Tour Inquiry',
+    'Tour Name': (document.getElementById('mnt-group-tour-select') || {}).value || '',
+    'Full Name': (form.querySelector('input[type="text"]') || {}).value || '',
+    'Phone': (telInputs[0] && telInputs[0].value) || '',
+    'WhatsApp': (telInputs[1] && telInputs[1].value) || '-',
+    'Comment': (form.querySelector('textarea') || {}).value || '-'
+  };
+
+  sendMyNextTripInquiry({
+    subject: 'MyNextTrip — New Group Tour Inquiry: ' + (fields['Tour Name'] || 'Group Tour'),
+    fields,
+    form,
+    successBox,
+    closeFn: closeGroupTourModal,
+    autoOpenWhatsApp: Boolean(telInputs[1] && telInputs[1].value.trim())
+  });
 }
 
 window.openGroupTourModal = openGroupTourModal;
@@ -4613,18 +4720,40 @@ function handleMntSubmit(e) {
   const t = websiteTranslations[currentAppLang].modal;
   const successBox = document.getElementById('mnt-success-box');
   const form = document.getElementById('mnt-tour-form');
-  
-  if (successBox) {
+  if (!form) return;
+
+  const channelEl = form.querySelector('input[name="mnt-channel"]:checked');
+  const channel = channelEl ? channelEl.value : 'phone';
+  const fields = {
+    'Form Type': 'Individual Tour Inquiry',
+    'Destination': (document.getElementById('mnt-select-dest') || {}).value || '',
+    'Departure Date': (document.getElementById('mnt-input-depart') || {}).value || '',
+    'Return Date': (document.getElementById('mnt-input-return') || {}).value || '',
+    'Total Travelers': (document.getElementById('mnt-select-travelers-total') || {}).value || '',
+    'Adults': (document.getElementById('mnt-select-adults') || {}).value || '',
+    'Children': (document.getElementById('mnt-select-children') || {}).value || '0',
+    'Hotel Category': (document.getElementById('mnt-select-hotel') || {}).value || '-',
+    'Meal Plan': (document.getElementById('mnt-select-meal') || {}).value || '-',
+    'Budget': (document.getElementById('mnt-select-budget') || {}).value || '-',
+    'Notes': (document.getElementById('mnt-input-notes') || {}).value || '-',
+    'Full Name': (document.getElementById('mnt-input-name') || {}).value || '',
+    'Phone': '+374 ' + ((document.getElementById('mnt-input-phone') || {}).value || ''),
+    'Email': (document.getElementById('mnt-input-email') || {}).value || '',
+    'Preferred Contact Channel': channel
+  };
+
+  if (successBox && document.getElementById('mnt-success-text')) {
     document.getElementById('mnt-success-text').textContent = t.successMsg;
-    successBox.style.display = 'flex';
   }
-  if (form) {
-    form.reset();
-  }
-  setTimeout(() => {
-    closeMyNextTripModal();
-    if (successBox) successBox.style.display = 'none';
-  }, 4000);
+
+  sendMyNextTripInquiry({
+    subject: 'MyNextTrip — New Individual Tour Inquiry: ' + (fields['Destination'] || 'Custom'),
+    fields,
+    form,
+    successBox,
+    closeFn: closeMyNextTripModal,
+    autoOpenWhatsApp: channel === 'whatsapp'
+  });
 }
 
 function renderModalContent() {
