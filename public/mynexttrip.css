@@ -3943,3 +3943,20 @@ h1.framer-styles-preset-xmzh8q,
 .mnt-group-pill-input select {
   cursor: pointer;
 }
+
+/* Disable English Title-Case (text-transform: capitalize) from Framer so Armenian & Russian grammar stays natural */
+.framer-text,
+h1.framer-text,
+h2.framer-text,
+h3.framer-text,
+h4.framer-text,
+h5.framer-text,
+h6.framer-text,
+p.framer-text,
+.framer-styles-preset-1nnsewm,
+.framer-styles-preset-b1i24i,
+.framer-styles-preset-s9j4b3,
+.framer-styles-preset-xmzh8q {
+  --framer-text-transform: none !important;
+  text-transform: none !important;
+}
