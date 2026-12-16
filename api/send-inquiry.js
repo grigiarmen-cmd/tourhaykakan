@@ -19,13 +19,29 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { subject, fields } = req.body || {};
+    const { subject, fields, category } = req.body || {};
     if (!fields || typeof fields !== 'object') {
       return res.status(400).json({ error: 'Missing inquiry fields' });
     }
 
-    const smtpUser = process.env.SMTP_USER || 'booking@mynexttrip.am';
-    const smtpPass = process.env.SMTP_PASS || '#Booking2026!?';
+    const accounts = {
+      booking: {
+        user: process.env.SMTP_USER_BOOKING || process.env.SMTP_USER || 'booking@mynexttrip.am',
+        pass: process.env.SMTP_PASS_BOOKING || process.env.SMTP_PASS || '#Booking2026!?',
+      },
+      group: {
+        user: process.env.SMTP_USER_GROUP || 'grouptour@mynexttrip.am',
+        pass: process.env.SMTP_PASS_GROUP || '#Grouptour2026!?',
+      },
+      visa: {
+        user: process.env.SMTP_USER_VISA || 'visasupport@mynexttrip.am',
+        pass: process.env.SMTP_PASS_VISA || '#Visasupport2026!?',
+      },
+    };
+
+    const selected = accounts[category] || accounts.booking;
+    const smtpUser = selected.user;
+    const smtpPass = selected.pass;
     const smtpHost = process.env.SMTP_HOST || 'server5.hayhost.am';
     const smtpPort = Number(process.env.SMTP_PORT || 465);
 

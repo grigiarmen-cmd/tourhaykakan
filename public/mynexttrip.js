@@ -1054,7 +1054,7 @@ function closeVisaConsultationModal() {
 
 // Shared real delivery helper: sends email to info@mynexttrip.am via FormSubmit AJAX + WhatsApp option
 async function sendMyNextTripInquiry(opts) {
-  const { subject, fields, form, successBox, closeFn, autoOpenWhatsApp } = opts;
+  const { subject, fields, form, successBox, closeFn, autoOpenWhatsApp, category } = opts;
   const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
   const lang = (typeof currentAppLang !== 'undefined') ? currentAppLang : 'hy';
@@ -1082,7 +1082,8 @@ async function sendMyNextTripInquiry(opts) {
       },
       body: JSON.stringify({
         subject,
-        fields
+        fields,
+        category: category || 'booking'
       })
     });
     if (!resp.ok) {
@@ -1149,6 +1150,7 @@ function handleVisaFormSubmit(e) {
   };
 
   sendMyNextTripInquiry({
+    category: 'visa',
     subject: 'MyNextTrip — New Visa Assistance Request',
     fields,
     form,
@@ -1643,6 +1645,7 @@ function handleGroupTourFormSubmit(e) {
   };
 
   sendMyNextTripInquiry({
+    category: 'group',
     subject: 'MyNextTrip — New Group Tour Inquiry: ' + (fields['Tour Name'] || 'Group Tour'),
     fields,
     form,
@@ -4864,6 +4867,7 @@ function handleMntSubmit(e) {
   }
 
   sendMyNextTripInquiry({
+    category: 'booking',
     subject: 'MyNextTrip — New Individual Tour Inquiry: ' + (fields['Destination'] || 'Custom'),
     fields,
     form,
