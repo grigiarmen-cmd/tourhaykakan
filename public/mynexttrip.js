@@ -640,8 +640,24 @@ function attachLegalLinks(lang) {
     privLink.textContent = privText;
   });
 
-  // 2. In Footer Contact Column, ensure both links are present
-  document.querySelectorAll('.framer-1iup7vv').forEach(col => {
+  // 2. Move Terms & Privacy links into Footer Documentation Column, and remove old Documentation links
+  document.querySelectorAll('.framer-1iup7vv .mnt-col-terms-link, .framer-1iup7vv .mnt-col-privacy-link').forEach(el => el.remove());
+
+  document.querySelectorAll('footer [data-framer-name="Documentation "]').forEach(docCol => {
+    const headerP = docCol.querySelector('p');
+    const headerTxt = (headerP?.textContent || '').trim().toLowerCase();
+    const isDocCol = headerP?.dataset?.mntFooterKey === 'documentation' ||
+      headerTxt === 'documentation' || headerTxt === 'փաստաթղթեր' || headerTxt === 'документация';
+    if (!isDocCol) return;
+
+    const col = docCol.querySelector('nav') || docCol;
+    // Remove old links (Blogs, old Privacy Policy, old Terms & Conditions)
+    Array.from(col.children).forEach(child => {
+      if (!child.classList.contains('mnt-col-terms-link') && !child.classList.contains('mnt-col-privacy-link')) {
+        child.remove();
+      }
+    });
+
     // Terms link
     let tLink = col.querySelector('.mnt-col-terms-link');
     if (!tLink) {
@@ -4669,9 +4685,19 @@ function enforceCustomAssets() {
   });
 
   // Replace Logo SVG everywhere (navbar, overlay menu, footer)
-  // Update footer social links to official handles
+  // Update footer social links to official handles and remove LinkedIn & Twitter/X
+  document.querySelectorAll('a[data-framer-name="Facebook"]').forEach(a => {
+    a.href = 'https://www.facebook.com/profile.php?id=61594639452254';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
   document.querySelectorAll('a[data-framer-name="Instagram"], a.framer-ru7vy4').forEach(a => {
     a.href = 'https://instagram.com/my.next_trip';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
+  document.querySelectorAll('a[data-framer-name="Linkedin"], a[data-framer-name="LinkedIn"], a[data-framer-name="Twitter"], a[data-framer-name="X"], a[href*="linkedin.com"], a[href*="twitter.com"], a[href*="x.com"]').forEach(a => {
+    a.style.display = 'none';
   });
   document.querySelectorAll('.framer-1d2ezg7 img, .framer-10n2m19 img, a[data-framer-name="Logo"] img, img[src*="v6EkJgSa5PCNm2Q3kt5iu8B8tJo"]').forEach(img => {
     if (!img.src.includes('v=mynexttrip') && !img.src.endsWith('/images/v6EkJgSa5PCNm2Q3kt5iu8B8tJo.svg')) {
