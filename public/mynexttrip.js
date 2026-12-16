@@ -1074,21 +1074,22 @@ async function sendMyNextTripInquiry(opts) {
   const waUrl = 'https://wa.me/37477225678?text=' + encodeURIComponent(waLines.join('\n'));
 
   try {
-    await fetch('https://formsubmit.co/ajax/info@mynexttrip.am', {
+    const resp = await fetch('/api/send-inquiry', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false',
-        ...fields
+        subject,
+        fields
       })
     });
+    if (!resp.ok) {
+      console.warn('Inquiry API warning:', resp.status);
+    }
   } catch (err) {
-    console.warn('FormSubmit request warning:', err);
+    console.warn('Inquiry API request warning:', err);
   }
 
   if (submitBtn) {
