@@ -3837,12 +3837,23 @@ function updateFooterContactColumn(lang) {
       span.textContent = t.phoneText;
     }
 
-    // Ensure Email link is styled and properly labeled
-    const emailLink = nav.querySelector('a[href^="mailto:"]');
-    if (emailLink) {
+    // Ensure Email link exists, is styled, and properly labeled
+    let emailLink = nav.querySelector('a[href^="mailto:"]');
+    if (!emailLink) {
+      emailLink = document.createElement('a');
       emailLink.href = 'mailto:info@mynexttrip.am';
-      emailLink.style.cssText = 'display: flex; align-items: center; gap: 8px; color: #38bdf8; font-size: 15.5px; font-weight: 600; text-decoration: none; transition: all 0.2s;';
-      const p = emailLink.querySelector('p');
+      emailLink.className = 'mnt-footer-email-link';
+      emailLink.style.cssText = 'display: flex; align-items: center; gap: 8px; color: #38bdf8; font-size: 15.5px; font-weight: 600; text-decoration: none; margin-bottom: 8px; transition: all 0.2s;';
+      emailLink.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>${t.emailText}</span>`;
+      if (phoneLink && phoneLink.nextSibling) {
+        nav.insertBefore(emailLink, phoneLink.nextSibling);
+      } else {
+        nav.appendChild(emailLink);
+      }
+    } else {
+      emailLink.href = 'mailto:info@mynexttrip.am';
+      emailLink.style.cssText = 'display: flex; align-items: center; gap: 8px; color: #38bdf8; font-size: 15.5px; font-weight: 600; text-decoration: none; margin-bottom: 8px; transition: all 0.2s;';
+      const p = emailLink.querySelector('p, span');
       if (p) {
         p.textContent = t.emailText;
         p.style.cssText = 'color: #38bdf8; font-size: 15.5px; font-weight: 600; margin: 0; white-space: nowrap;';
