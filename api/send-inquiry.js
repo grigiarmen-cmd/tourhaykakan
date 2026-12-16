@@ -48,15 +48,20 @@ export default async function handler(req, res) {
     const smtpHost = process.env.SMTP_HOST || 'server5.hayhost.am';
     const smtpPort = Number(process.env.SMTP_PORT || 465);
 
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpPort === 465,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
+    const createTransporter = (port) =>
+      nodemailer.createTransport({
+        host: smtpHost,
+        port,
+        secure: port === 465,
+        requireTLS: port === 587,
+        connectionTimeout: 4000,
+        greetingTimeout: 4000,
+        socketTimeout: 5000,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+      });
 
     const entries = Object.entries(fields).filter(
       ([, v]) => v !== undefined && v !== null && String(v).trim() !== ''
@@ -89,18 +94,26 @@ export default async function handler(req, res) {
       ? String(fields['Email']).trim()
       : undefined;
 
-    await transporter.sendMail({
+    const mailOptions = {
       from: `"MyNextTrip Website" <${smtpUser}>`,
       to: smtpUser,
       replyTo,
       subject: subject || 'MyNextTrip — New Inquiry',
       text: textBody,
       html: htmlBody,
-    });
+    };
+
+    try {
+      await createTransporter(smtpPort).sendMail(mailOptions);
+    } catch (primaryErr) {
+      const fallbackPort = smtpPort === 465 ? 587 : 465;
+      console.warn(`SMTP port ${smtpPort} failed (${primaryErr.message}), retrying on ${fallbackPort}...`);
+      await createTransporter(fallbackPort).sendMail(mailOptions);
+    }
 
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('send-inquiry error:', err);
-    return res.status(500).json({ error: 'Failed to send inquiry email' });
+    return res.status(500).json({ error: 'Failed to send inquiry email', detail: err.message });
   }
 }
