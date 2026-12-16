@@ -5019,7 +5019,7 @@ async function handleMntSubmit(e) {
     'Budget': (document.getElementById('mnt-select-budget') || {}).value || '-',
     'Notes': (document.getElementById('mnt-input-notes') || {}).value || '-',
     'Full Name': (document.getElementById('mnt-input-name') || {}).value || '',
-    'Phone': '+374 ' + ((document.getElementById('mnt-input-phone') || {}).value || ''),
+    'Phone': (document.getElementById('mnt-input-phone') || {}).value || '',
     'Email': (document.getElementById('mnt-input-email') || {}).value || '',
     'Preferred Contact Channel': channel
   };
@@ -5407,15 +5407,11 @@ function initMyNextTrip() {
                     </div>
                   </div>
 
-                  <!-- Phone Number with Armenia Flag +374 -->
+                  <!-- Phone Number (any country code) -->
                   <div class="mnt-field">
                     <label id="mnt-lbl-phone">Հեռախոսահամար *</label>
                     <div class="mnt-phone-group">
-                      <div class="mnt-phone-prefix">
-                        <span class="mnt-flag">🇦🇲</span>
-                        <span class="mnt-dial">+374</span>
-                      </div>
-                      <input type="tel" id="mnt-input-phone" required placeholder="Մուտքագրեք համարը" />
+                      <input type="tel" id="mnt-input-phone" required placeholder="+374 77 123456 / +49 170 1234567" />
                     </div>
                   </div>
 
