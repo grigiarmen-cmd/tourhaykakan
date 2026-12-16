@@ -3735,7 +3735,56 @@ function applyLanguageToWholePage(lang) {
 // Ensure Logo and Custom Destinations are always rendered
 
 // Dynamically replace / enhance footer columns with Email and Contacts
+function translateFooter(lang) {
+  const currentL = lang || (typeof currentAppLang !== 'undefined' ? currentAppLang : (window.__currentLang || 'hy'));
+  const footerDict = {
+    pages: { hy: 'Էջեր', ru: 'Страницы', en: 'Pages' },
+    home: { hy: 'Գլխավոր', ru: 'Главная', en: 'Home' },
+    about: { hy: 'Մեր մասին', ru: 'О нас', en: 'About' },
+    tours: { hy: 'Տուրեր', ru: 'Туры', en: 'Tours' },
+    book_a_trip: { hy: 'Ամրագրել տուր', ru: 'Забронировать тур', en: 'Book a Trip' },
+    documentation: { hy: 'Փաստաթղթեր', ru: 'Документация', en: 'Documentation' },
+    blogs: { hy: 'Բլոգ', ru: 'Блог', en: 'Blogs' },
+    privacy_policy: { hy: 'Գաղտնիության քաղաքականություն', ru: 'Политика конфиденциальности', en: 'Privacy Policy' },
+    terms_conditions: { hy: 'Դրույթներ և պայմաններ', ru: 'Условия и положения', en: 'Terms & Conditions' },
+    social: { hy: 'Սոցցանցեր', ru: 'Соцсети', en: 'Social' }
+  };
+
+  const textToKey = {
+    'pages': 'pages',
+    'home': 'home',
+    'about': 'about',
+    'tours': 'tours',
+    'book a trip': 'book_a_trip',
+    'documentation': 'documentation',
+    'blogs': 'blogs',
+    'privacy policy': 'privacy_policy',
+    'terms & conditions': 'terms_conditions',
+    'social': 'social'
+  };
+
+  document.querySelectorAll('footer p, footer a p, footer span').forEach(el => {
+    // Skip elements inside our injected legal links or phone/email links
+    if (el.closest('.mnt-footer-phone-link') || el.closest('.mnt-footer-legal-link')) return;
+    let key = el.dataset.mntFooterKey;
+    if (!key) {
+      const txt = (el.textContent || '').trim().toLowerCase();
+      if (textToKey[txt]) {
+        key = textToKey[txt];
+        el.dataset.mntFooterKey = key;
+      }
+    }
+    if (key && footerDict[key]) {
+      const targetText = footerDict[key][currentL] || footerDict[key].en;
+      if (el.textContent !== targetText) {
+        el.textContent = targetText;
+      }
+    }
+  });
+}
+
 function updateFooterContactColumn(lang) {
+  translateFooter(lang);
   const currentL = lang || (typeof currentAppLang !== 'undefined' ? currentAppLang : 'hy');
   const titles = {
     hy: { title: 'Կապ', emailText: 'info@mynexttrip.am', phoneText: '+374 77 225678' },
