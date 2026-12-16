@@ -1091,6 +1091,57 @@ async function validateMntContact(type, value) {
   }
 }
 
+function showMntSuccessPopup(lang) {
+  const l = lang || ((typeof currentAppLang !== 'undefined') ? currentAppLang : 'hy');
+  const texts = {
+    hy: {
+      title: 'Հայտը հաջողությամբ ուղարկվեց',
+      desc: 'Շնորհակալություն։ Մեր մասնագետը շուտով կապ կհաստատի Ձեզ հետ։',
+      btn: 'Լավ'
+    },
+    ru: {
+      title: 'Заявка успешно отправлена',
+      desc: 'Спасибо! Наш специалист свяжется с вами в ближайшее время.',
+      btn: 'Хорошо'
+    },
+    en: {
+      title: 'Inquiry Sent Successfully',
+      desc: 'Thank you! Our specialist will contact you shortly.',
+      btn: 'OK'
+    }
+  };
+  const t = texts[l] || texts.hy;
+
+  let overlay = document.getElementById('mnt-global-success-popup');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'mnt-global-success-popup';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;';
+    overlay.innerHTML = `
+      <div style="background:#ffffff;border-radius:20px;max-width:420px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.35);">
+        <div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 id="mnt-popup-title" style="margin:0 0 10px;font-size:22px;font-weight:700;color:#0f172a;"></h3>
+        <p id="mnt-popup-desc" style="margin:0 0 24px;font-size:15px;line-height:1.5;color:#475569;"></p>
+        <button id="mnt-popup-ok" type="button" style="width:100%;padding:12px 20px;border:none;border-radius:12px;background:#2563eb;color:#ffffff;font-size:15px;font-weight:700;cursor:pointer;"></button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', (ev) => {
+      if (ev.target === overlay) overlay.style.display = 'none';
+    });
+    overlay.querySelector('#mnt-popup-ok').addEventListener('click', () => {
+      overlay.style.display = 'none';
+    });
+  }
+
+  overlay.querySelector('#mnt-popup-title').textContent = t.title;
+  overlay.querySelector('#mnt-popup-desc').textContent = t.desc;
+  overlay.querySelector('#mnt-popup-ok').textContent = t.btn;
+  overlay.style.display = 'flex';
+}
+
 async function sendMyNextTripInquiry(opts) {
   const { subject, fields, form, successBox, closeFn, autoOpenWhatsApp, category } = opts;
   const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
@@ -1111,31 +1162,28 @@ async function sendMyNextTripInquiry(opts) {
   });
   const waUrl = 'https://wa.me/37477225678?text=' + encodeURIComponent(waLines.join('\n'));
 
-  try {
-    const resp = await fetch('/api/send-inquiry', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        subject,
-        fields,
-        category: category || 'booking'
-      })
-    });
-    if (!resp.ok) {
-      console.warn('Inquiry API warning:', resp.status);
-    }
-  } catch (err) {
-    console.warn('Inquiry API request warning:', err);
-  }
+  // Send email in background (keepalive: true) so UI responds instantly with zero lag
+  fetch('/api/send-inquiry', {
+    method: 'POST',
+    keepalive: true,
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      subject,
+      fields,
+      category: category || 'booking'
+    })
+  }).catch(err => console.warn('Inquiry API request warning:', err));
 
   if (submitBtn) {
     submitBtn.disabled = false;
     submitBtn.style.opacity = '';
     submitBtn.innerHTML = origBtnHtml;
   }
+
+  showMntSuccessPopup(lang);
 
   if (successBox) {
     // Inject quick WhatsApp button inside success box so user can also message directly
