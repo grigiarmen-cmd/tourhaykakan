@@ -1228,6 +1228,29 @@ function showMntFieldError(inputEl, msg) {
   inputEl.style.borderColor = msg ? '#ef4444' : '';
 }
 
+// Live onblur validation for all phone & email inputs across all 3 forms
+if (typeof document !== 'undefined' && !window.__mntLiveValidationBound) {
+  window.__mntLiveValidationBound = true;
+  const selector = '#mnt-tour-form input[type="tel"], #mnt-tour-form input[type="email"], #mnt-visa-form input[type="tel"], #mnt-visa-form input[type="email"], #mnt-group-inquiry-form input[type="tel"], #mnt-group-inquiry-form input[type="email"]';
+  document.addEventListener('focusout', async (ev) => {
+    const el = ev.target;
+    if (!el || !el.matches || !el.matches(selector)) return;
+    const val = (el.value || '').trim();
+    if (!val) {
+      showMntFieldError(el, '');
+      return;
+    }
+    const type = el.type === 'email' ? 'email' : 'phone';
+    const check = await validateMntContact(type, val);
+    showMntFieldError(el, check.valid ? '' : check.message);
+  });
+  document.addEventListener('input', (ev) => {
+    const el = ev.target;
+    if (!el || !el.matches || !el.matches(selector)) return;
+    showMntFieldError(el, '');
+  });
+}
+
 async function handleVisaFormSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('mnt-visa-form');
