@@ -5042,8 +5042,9 @@ async function handleMntSubmit(e) {
     'Budget': (document.getElementById('mnt-select-budget') || {}).value || '-',
     'Notes': (document.getElementById('mnt-input-notes') || {}).value || '-',
     'Full Name': (document.getElementById('mnt-input-name') || {}).value || '',
-    'Phone': (document.getElementById('mnt-input-phone') || {}).value || '',
-    'Email': (document.getElementById('mnt-input-email') || {}).value || '',
+    'Phone': ((document.getElementById('mnt-channel-input-phone') || {}).value || (document.getElementById('mnt-input-phone') || {}).value || '').trim(),
+    'WhatsApp': ((document.getElementById('mnt-channel-input-whatsapp') || {}).value || '').trim(),
+    'Email': ((document.getElementById('mnt-channel-input-email') || {}).value || (document.getElementById('mnt-input-email') || {}).value || '').trim(),
     'Preferred Contact Channel': channel
   };
 
