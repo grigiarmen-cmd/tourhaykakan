@@ -5439,15 +5439,6 @@ function initMyNextTrip() {
                     </div>
                   </div>
 
-                  <!-- Email -->
-                  <div class="mnt-field">
-                    <label id="mnt-lbl-email">Email</label>
-                    <div class="mnt-input-with-icon">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                      <input type="email" id="mnt-input-email" placeholder="Մուտքագրեք Ձեր email-ը" />
-                    </div>
-                  </div>
-
                   <!-- Step 3 -->
                   <div class="mnt-panel-title" style="margin-top: 24px;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
