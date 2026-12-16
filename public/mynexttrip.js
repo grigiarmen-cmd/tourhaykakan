@@ -1065,14 +1065,14 @@ function getMntContactErrorMsg(type) {
   return 'This number does not exist';
 }
 
-async function validateMntContact(type, value) {
+async function validateMntContact(type, value, deep = true) {
   const val = String(value || '').trim();
   if (!val) return { valid: false, message: getMntContactErrorMsg(type) };
   try {
     const res = await fetch('/api/validate-contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, value: val })
+      body: JSON.stringify({ type, value: val, deep })
     });
     const data = await res.json();
     if (!data.valid) {
@@ -1241,7 +1241,7 @@ if (typeof document !== 'undefined' && !window.__mntLiveValidationBound) {
       return;
     }
     const type = el.type === 'email' ? 'email' : 'phone';
-    const check = await validateMntContact(type, val);
+    const check = await validateMntContact(type, val, false);
     showMntFieldError(el, check.valid ? '' : check.message);
   });
   document.addEventListener('input', (ev) => {
