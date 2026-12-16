@@ -26,22 +26,25 @@ export default async function handler(req, res) {
 
     const accounts = {
       booking: {
-        user: process.env.SMTP_USER_BOOKING || process.env.SMTP_USER || 'booking@mynexttrip.am',
-        pass: process.env.SMTP_PASS_BOOKING || process.env.SMTP_PASS || '#Booking2026!?',
+        user: process.env.SMTP_USER_BOOKING || 'booking@mynexttrip.am',
+        pass: process.env.SMTP_PASS_BOOKING,
       },
       group: {
         user: process.env.SMTP_USER_GROUP || 'grouptour@mynexttrip.am',
-        pass: process.env.SMTP_PASS_GROUP || '#Grouptour2026!?',
+        pass: process.env.SMTP_PASS_GROUP,
       },
       visa: {
         user: process.env.SMTP_USER_VISA || 'visasupport@mynexttrip.am',
-        pass: process.env.SMTP_PASS_VISA || '#Visasupport2026!?',
+        pass: process.env.SMTP_PASS_VISA,
       },
     };
 
     const selected = accounts[category] || accounts.booking;
     const smtpUser = selected.user;
     const smtpPass = selected.pass;
+    if (!smtpPass) {
+      return res.status(500).json({ error: 'SMTP credentials not configured' });
+    }
     const smtpHost = process.env.SMTP_HOST || 'server5.hayhost.am';
     const smtpPort = Number(process.env.SMTP_PORT || 465);
 
