@@ -1053,6 +1053,44 @@ function closeVisaConsultationModal() {
 }
 
 // Shared real delivery helper: sends email to info@mynexttrip.am via FormSubmit AJAX + WhatsApp option
+function getMntContactErrorMsg(type) {
+  const lang = (typeof currentAppLang !== 'undefined') ? currentAppLang : 'hy';
+  if (type === 'email') {
+    if (lang === 'hy') return 'Այս էլ. փոստը գոյություն չունի';
+    if (lang === 'ru') return 'Эта эл. почта не существует';
+    return 'This email does not exist';
+  }
+  if (lang === 'hy') return 'Այս համարը գոյություն չունի';
+  if (lang === 'ru') return 'Этот номер не существует';
+  return 'This number does not exist';
+}
+
+async function validateMntContact(type, value) {
+  const val = String(value || '').trim();
+  if (!val) return { valid: false, message: getMntContactErrorMsg(type) };
+  try {
+    const res = await fetch('/api/validate-contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, value: val })
+    });
+    const data = await res.json();
+    if (!data.valid) {
+      return { valid: false, message: getMntContactErrorMsg(type) };
+    }
+    return { valid: true };
+  } catch {
+    // Fallback client-side check if offline
+    if (type === 'email') {
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      return { valid: ok, message: ok ? '' : getMntContactErrorMsg(type) };
+    }
+    const cleaned = val.replace(/[\s\-().]/g, '');
+    const ok = /^\+?[0-9]{7,15}$/.test(cleaned);
+    return { valid: ok, message: ok ? '' : getMntContactErrorMsg(type) };
+  }
+}
+
 async function sendMyNextTripInquiry(opts) {
   const { subject, fields, form, successBox, closeFn, autoOpenWhatsApp, category } = opts;
   const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
@@ -1128,11 +1166,45 @@ async function sendMyNextTripInquiry(opts) {
   }, 5500);
 }
 
-function handleVisaFormSubmit(e) {
+function showMntFieldError(inputEl, msg) {
+  if (!inputEl) return;
+  let err = inputEl.parentElement && inputEl.parentElement.querySelector('.mnt-inline-err');
+  if (!err) {
+    err = document.createElement('div');
+    err.className = 'mnt-inline-err';
+    err.style.cssText = 'color:#ef4444;font-size:12px;font-weight:600;margin-top:4px;';
+    inputEl.insertAdjacentElement('afterend', err);
+  }
+  err.textContent = msg;
+  err.style.display = msg ? 'block' : 'none';
+  inputEl.style.borderColor = msg ? '#ef4444' : '';
+}
+
+async function handleVisaFormSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('mnt-visa-form');
   const successBox = document.getElementById('mnt-visa-success-box');
   if (!form) return;
+
+  const telEl = form.querySelector('input[type="tel"]');
+  const emailEl = form.querySelector('input[type="email"]');
+  showMntFieldError(telEl, '');
+  showMntFieldError(emailEl, '');
+
+  const phoneCheck = await validateMntContact('phone', telEl ? telEl.value : '');
+  if (!phoneCheck.valid) {
+    showMntFieldError(telEl, phoneCheck.message);
+    if (telEl) telEl.focus();
+    return;
+  }
+  if (emailEl && emailEl.value.trim()) {
+    const emailCheck = await validateMntContact('email', emailEl.value);
+    if (!emailCheck.valid) {
+      showMntFieldError(emailEl, emailCheck.message);
+      emailEl.focus();
+      return;
+    }
+  }
 
   const inputs = form.querySelectorAll('input, select, textarea');
   const pastRadio = form.querySelector('input[name="mnt_visa_past"]:checked');
@@ -1628,13 +1700,30 @@ function closeGroupTourModal() {
   }
 }
 
-function handleGroupTourFormSubmit(e) {
+async function handleGroupTourFormSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('mnt-group-inquiry-form');
   const successBox = document.getElementById('mnt-group-success-box');
   if (!form) return;
 
   const telInputs = form.querySelectorAll('input[type="tel"]');
+  showMntFieldError(telInputs[0], '');
+  showMntFieldError(telInputs[1], '');
+
+  const phoneCheck = await validateMntContact('phone', telInputs[0] ? telInputs[0].value : '');
+  if (!phoneCheck.valid) {
+    showMntFieldError(telInputs[0], phoneCheck.message);
+    if (telInputs[0]) telInputs[0].focus();
+    return;
+  }
+  if (telInputs[1] && telInputs[1].value.trim()) {
+    const waCheck = await validateMntContact('whatsapp', telInputs[1].value);
+    if (!waCheck.valid) {
+      showMntFieldError(telInputs[1], waCheck.message);
+      telInputs[1].focus();
+      return;
+    }
+  }
   const fields = {
     'Form Type': 'Group Tour Inquiry',
     'Tour Name': (document.getElementById('mnt-group-tour-select') || {}).value || '',
@@ -4835,7 +4924,17 @@ function closeMyNextTripModal() {
   }
 }
 
-function handleMntSubmit(e) {
+function toggleMntChannelInput(selected) {
+  ['phone', 'whatsapp', 'email'].forEach(ch => {
+    const box = document.getElementById('mnt-channel-box-' + ch);
+    if (box) box.style.display = (ch === selected) ? 'block' : 'none';
+    const inp = document.getElementById('mnt-channel-input-' + ch);
+    if (inp) showMntFieldError(inp, '');
+  });
+}
+window.toggleMntChannelInput = toggleMntChannelInput;
+
+async function handleMntSubmit(e) {
   e.preventDefault();
   const t = websiteTranslations[currentAppLang].modal;
   const successBox = document.getElementById('mnt-success-box');
@@ -4844,6 +4943,21 @@ function handleMntSubmit(e) {
 
   const channelEl = form.querySelector('input[name="mnt-channel"]:checked');
   const channel = channelEl ? channelEl.value : 'phone';
+
+  const chInput = document.getElementById('mnt-channel-input-' + channel);
+  const mainPhoneEl = document.getElementById('mnt-input-phone');
+  const mainEmailEl = document.getElementById('mnt-input-email');
+  showMntFieldError(chInput, '');
+
+  const chVal = (chInput && chInput.value.trim()) ||
+    (channel === 'email' ? (mainEmailEl && mainEmailEl.value.trim()) : (mainPhoneEl && mainPhoneEl.value.trim())) || '';
+
+  const check = await validateMntContact(channel, chVal);
+  if (!check.valid) {
+    showMntFieldError(chInput || (channel === 'email' ? mainEmailEl : mainPhoneEl), check.message);
+    if (chInput) chInput.focus();
+    return;
+  }
   const fields = {
     'Form Type': 'Individual Tour Inquiry',
     'Destination': (document.getElementById('mnt-select-dest') || {}).value || '',
@@ -5275,25 +5389,34 @@ function initMyNextTrip() {
                   <p class="mnt-channel-hint" id="mnt-channel-hint">Ընտրեք, թե ինչպես եք ցանկանում, որ մենք կապ հաստատենք Ձեզ հետ:</p>
 
                   <div class="mnt-channels-list">
-                    <label class="mnt-channel-option">
-                      <input type="radio" name="mnt-channel" value="phone" checked />
+                    <label class="mnt-channel-option" style="flex-wrap:wrap;">
+                      <input type="radio" name="mnt-channel" value="phone" checked onchange="toggleMntChannelInput('phone')" />
                       <span class="mnt-channel-radio-custom"></span>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                       <span id="mnt-channel-call">Հեռախոս</span>
+                      <div id="mnt-channel-box-phone" class="mnt-channel-subbox" style="width:100%;margin-top:8px;display:block;">
+                        <input type="tel" id="mnt-channel-input-phone" class="mnt-input" placeholder="+374 77 123456 / +49 170 1234567" style="width:100%;padding:8px 10px;font-size:13px;" />
+                      </div>
                     </label>
 
-                    <label class="mnt-channel-option">
-                      <input type="radio" name="mnt-channel" value="whatsapp" />
+                    <label class="mnt-channel-option" style="flex-wrap:wrap;">
+                      <input type="radio" name="mnt-channel" value="whatsapp" onchange="toggleMntChannelInput('whatsapp')" />
                       <span class="mnt-channel-radio-custom"></span>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16.5 12c0 2.5-2 4.5-4.5 4.5a4.48 4.48 0 0 1-2.4-.7L6 17l1.2-3.6a4.48 4.48 0 0 1-.7-2.4c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5z"/></svg>
                       <span id="mnt-channel-whatsapp">WhatsApp</span>
+                      <div id="mnt-channel-box-whatsapp" class="mnt-channel-subbox" style="width:100%;margin-top:8px;display:none;">
+                        <input type="tel" id="mnt-channel-input-whatsapp" class="mnt-input" placeholder="+374 77 123456 (WhatsApp)" style="width:100%;padding:8px 10px;font-size:13px;" />
+                      </div>
                     </label>
 
-                    <label class="mnt-channel-option">
-                      <input type="radio" name="mnt-channel" value="email" />
+                    <label class="mnt-channel-option" style="flex-wrap:wrap;">
+                      <input type="radio" name="mnt-channel" value="email" onchange="toggleMntChannelInput('email')" />
                       <span class="mnt-channel-radio-custom"></span>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                       <span id="mnt-channel-email">Email</span>
+                      <div id="mnt-channel-box-email" class="mnt-channel-subbox" style="width:100%;margin-top:8px;display:none;">
+                        <input type="email" id="mnt-channel-input-email" class="mnt-input" placeholder="name@example.com" style="width:100%;padding:8px 10px;font-size:13px;" />
+                      </div>
                     </label>
                   </div>
 
