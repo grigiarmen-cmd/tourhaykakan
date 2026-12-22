@@ -3963,6 +3963,10 @@ p.framer-text,
 
 /* Mobile responsive fix & modern card design for inquiry modal */
 @media (max-width: 768px) {
+  #mnt-search-bar {
+    position: relative !important;
+    z-index: 99 !important;
+  }
   .mnt-modal-card,
   .mnt-modal-body,
   .mnt-panel,
