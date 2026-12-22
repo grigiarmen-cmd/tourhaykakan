@@ -4041,6 +4041,10 @@ p.framer-text,
     background: transparent !important;
     padding: 0 !important;
   }
+  .mnt-field .mnt-input-with-icon input,
+  .mnt-field .mnt-input-with-icon select {
+    padding-left: 28px !important;
+  }
   #mnt-tour-form button[type="submit"] {
     width: 100% !important;
     border-radius: 14px !important;
