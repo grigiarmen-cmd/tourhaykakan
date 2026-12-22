@@ -3961,7 +3961,7 @@ p.framer-text,
   text-transform: none !important;
 }
 
-/* Mobile responsive fix for inquiry modal */
+/* Mobile responsive fix & modern card design for inquiry modal */
 @media (max-width: 768px) {
   .mnt-modal-card,
   .mnt-modal-body,
@@ -3974,22 +3974,74 @@ p.framer-text,
     box-sizing: border-box !important;
   }
   .mnt-modal-card {
-    width: calc(100vw - 20px) !important;
-    margin: 10px auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: #f4f7f9 !important;
     overflow-x: hidden !important;
   }
+  .mnt-modal-body {
+    padding: 16px 14px 28px !important;
+    background: #f4f7f9 !important;
+  }
   .mnt-panel {
-    padding: 16px 14px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
   }
   .mnt-panel-title {
     white-space: normal !important;
     word-break: break-word !important;
     font-size: 16px !important;
+    margin-bottom: 14px !important;
   }
   .mnt-row,
   .mnt-grid-2,
   .mnt-form-grid {
     grid-template-columns: 1fr !important;
     flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .mnt-field {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+  }
+  .mnt-field > label {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: #64748b !important;
+    margin-bottom: 4px !important;
+    display: block !important;
+  }
+  .mnt-field input,
+  .mnt-field select,
+  .mnt-field textarea {
+    border: none !important;
+    background: transparent !important;
+    padding: 4px 0 !important;
+    font-size: 15px !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    width: 100% !important;
+  }
+  .mnt-field .mnt-input-with-icon {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  #mnt-tour-form button[type="submit"] {
+    width: 100% !important;
+    border-radius: 14px !important;
+    padding: 15px 20px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    margin-top: 8px !important;
   }
 }
