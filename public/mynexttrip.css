@@ -3967,6 +3967,7 @@ p.framer-text,
   #mnt-search-bar {
     position: relative !important;
     z-index: 99 !important;
+    margin-top: 110px !important;
   }
   .mnt-modal-card,
   .mnt-modal-body,
