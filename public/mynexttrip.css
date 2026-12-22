@@ -3963,7 +3963,8 @@ p.framer-text,
 
 /* Mobile responsive fix & modern card design for inquiry modal */
 @media (max-width: 768px) {
-  #hero img {
+  #hero img,
+  #hero div:has(img):not(:has(#mnt-hero-search-wrap)) {
     display: none !important;
   }
   .mnt-search-bar,
