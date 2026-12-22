@@ -3963,14 +3963,73 @@ p.framer-text,
 
 /* Mobile responsive fix & modern card design for inquiry modal */
 @media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
   #hero img,
   #hero div:has(img):not(:has(#mnt-hero-search-wrap)) {
     display: none !important;
+  }
+  #mnt-hero-search-wrap {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  .mnt-search-header {
+    max-width: 100% !important;
+    padding: 0 6px !important;
+    box-sizing: border-box !important;
+  }
+  .mnt-search-title {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+  .mnt-search-subtitle {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
   }
   .mnt-search-bar,
   #mnt-search-bar {
     position: relative !important;
     z-index: 99 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .mnt-search-field,
+  .mnt-date-inputs,
+  .mnt-date-box {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .mnt-tours-grid {
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+  .mnt-tour-card {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #mnt-lang-switcher,
+  .mnt-lang-switcher {
+    gap: 2px !important;
+    padding: 2px !important;
+    transform: scale(0.88) !important;
+    transform-origin: center !important;
+  }
+  .mnt-nav-cta,
+  #mnt-nav-inquiry-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
   }
   .mnt-modal-card,
   .mnt-modal-body,
