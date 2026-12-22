@@ -3960,3 +3960,36 @@ p.framer-text,
   --framer-text-transform: none !important;
   text-transform: none !important;
 }
+
+/* Mobile responsive fix for inquiry modal */
+@media (max-width: 768px) {
+  .mnt-modal-card,
+  .mnt-modal-body,
+  .mnt-panel,
+  .mnt-field,
+  .mnt-input-with-icon,
+  .mnt-phone-group {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .mnt-modal-card {
+    width: calc(100vw - 20px) !important;
+    margin: 10px auto !important;
+    overflow-x: hidden !important;
+  }
+  .mnt-panel {
+    padding: 16px 14px !important;
+  }
+  .mnt-panel-title {
+    white-space: normal !important;
+    word-break: break-word !important;
+    font-size: 16px !important;
+  }
+  .mnt-row,
+  .mnt-grid-2,
+  .mnt-form-grid {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+  }
+}
