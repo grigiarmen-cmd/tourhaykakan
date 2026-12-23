@@ -4895,7 +4895,11 @@ function enforceCustomAssets() {
       } else if (text.includes('#VibeWithTravellio') || text.includes('#VibeWithTraavellio')) {
         el.textContent = text.replace(/#VibeWithTra?vellio/gi, '#VibeWithMyNextTrip');
       } else if (text.includes('fremix') || text.includes('Jitu Raut') || text.toLowerCase().includes('designed by')) {
-        el.textContent = 'designed by @astrodesign';
+        if (!el.dataset.mntAstroStyled) {
+          el.dataset.mntAstroStyled = '1';
+          el.innerHTML = `<img src="/images/astrodesign-icon.png" alt="Astrodesign" style="width:28px;height:28px;border-radius:8px;object-fit:cover;box-shadow:0 0 12px rgba(56,189,248,0.45);flex-shrink:0;vertical-align:middle;" /><span>Designed by <strong style="color:#ffffff;font-weight:700;">Astrodesign</strong></span>`;
+          el.style.cssText = 'display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#cbd5e1;text-decoration:none;white-space:nowrap;';
+        }
       }
     }
     if (el.tagName === 'A' && el.href) {
