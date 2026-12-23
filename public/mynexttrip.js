@@ -4902,8 +4902,8 @@ function enforceCustomAssets() {
             el.target = '_blank';
             el.rel = 'noopener noreferrer';
           }
-          el.innerHTML = `<img src="/images/astrodesign-icon.png" alt="Astrodesign" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(56,189,248,0.45);box-shadow:0 0 12px rgba(56,189,248,0.45);flex-shrink:0;" /><span>Designed by <strong style="color:#38bdf8;font-weight:700;">Astrodesign</strong></span>`;
-          el.style.cssText = 'display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:999px;background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.28);font-size:14.5px;font-weight:600;color:#cbd5e1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:all 0.2s;';
+          el.innerHTML = `<img src="/images/astrodesign-icon.png" alt="Astrodesign" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(56,189,248,0.55);box-shadow:0 0 14px rgba(56,189,248,0.5);flex-shrink:0;" /><span>Designed by <strong style="color:#38bdf8;font-weight:700;">Astrodesign</strong></span>`;
+          el.style.cssText = 'display:inline-flex;align-items:center;gap:12px;padding:8px 20px 8px 10px;border-radius:999px;background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.32);font-size:16px;font-weight:600;color:#cbd5e1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:all 0.2s;';
         }
       }
     }
