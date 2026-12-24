@@ -3965,7 +3965,17 @@ p.framer-text,
 @media (max-width: 768px) {
   html, body {
     overflow-x: clip !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+  #main, .framer-veI8q {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+  input, select, textarea {
+    font-size: 16px !important;
   }
   /* Navbar mobile fit */
   .mnt-bar-inner {
