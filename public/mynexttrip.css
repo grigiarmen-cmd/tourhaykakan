@@ -4099,11 +4099,15 @@ p.framer-text,
     min-width: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
-    padding-left: 12px !important;
-    padding-right: 12px !important;
     align-items: center !important;
     box-sizing: border-box !important;
   }
+  #hero {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  #hero > div,
+  #hero .framer-1ld071l,
   #hero .framer-75udrc,
   #hero .framer-139lba3 {
     padding-left: 0 !important;
@@ -4207,11 +4211,11 @@ p.framer-text,
     display: none !important;
   }
   #mnt-hero-search-wrap {
-    width: calc(100vw - 24px) !important;
-    max-width: calc(100vw - 24px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
     min-width: 0 !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
   }
   .mnt-search-header {
@@ -4266,13 +4270,17 @@ p.framer-text,
     font-size: 11px !important;
     white-space: nowrap !important;
   }
-  #hero,
-  #hero .framer-1ld071l,
-  #hero .framer-75udrc {
-    max-width: 100vw !important;
+  #hero {
+    max-width: 100% !important;
     padding-left: 12px !important;
     padding-right: 12px !important;
     box-sizing: border-box !important;
+  }
+  #hero .framer-1ld071l,
+  #hero .framer-75udrc {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
   }
   .mnt-visa-modal-card,
   .mnt-group-modal-card,
