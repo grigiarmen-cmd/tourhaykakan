@@ -3993,23 +3993,49 @@ p.framer-text,
     box-sizing: border-box !important;
   }
   .mnt-bar-inner {
-    padding: 0 12px !important;
-    gap: 8px !important;
+    padding: 0 8px !important;
+    gap: 5px !important;
     max-width: 100% !important;
     width: 100% !important;
     box-sizing: border-box !important;
   }
+  .mnt-brand-badge {
+    gap: 4px !important;
+  }
+  .mnt-brand-badge svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+  .mnt-brand-text strong {
+    font-size: 12.5px !important;
+  }
+  .mnt-brand-text span {
+    display: none !important;
+  }
   .mnt-controls {
-    gap: 8px !important;
+    gap: 5px !important;
     flex-shrink: 0 !important;
   }
+  .mnt-lang-btn {
+    padding: 4px 6px !important;
+    font-size: 10px !important;
+  }
   .mnt-book-btn {
+    display: inline-flex !important;
+    padding: 6px 9px !important;
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+  .mnt-book-btn svg {
     display: none !important;
   }
   .mnt-mob-toggle {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+    padding: 4px !important;
+    width: 30px !important;
+    height: 30px !important;
     flex-shrink: 0 !important;
   }
   /* Mobile Quick Section Navigator Bar */
@@ -4060,7 +4086,15 @@ p.framer-text,
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    align-items: center !important;
     box-sizing: border-box !important;
+  }
+  #hero .framer-75udrc,
+  #hero .framer-139lba3 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
   #hero h1, #hero p, #hero h3 {
     max-width: 100% !important;
@@ -4071,8 +4105,8 @@ p.framer-text,
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    padding: 0 12px !important;
-    margin: 0 !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
     box-sizing: border-box !important;
   }
   .mnt-search-bar,
