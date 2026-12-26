@@ -843,6 +843,11 @@ function updateNavLabels(lang) {
   setEl('mnt-mob-indiv', trans.indiv);
   setEl('mnt-mob-group', trans.group);
   setEl('mnt-mob-visa', trans.visa);
+  setEl('mnt-qnav-indiv', trans.indiv);
+  setEl('mnt-qnav-group', trans.group);
+  setEl('mnt-qnav-visa', trans.visa);
+  setEl('mnt-qnav-why', trans.why);
+  setEl('mnt-qnav-contact', trans.contact);
   setEl('mnt-mob-why', trans.why);
   setEl('mnt-mob-contact', trans.contact);
 
@@ -5175,6 +5180,19 @@ function initMyNextTrip() {
       </div>
     `;
     document.body.appendChild(langBar);
+
+    // Mobile Quick Section Navigator Strip (below top bar on mobile)
+    const quickNav = document.createElement('nav');
+    quickNav.id = 'mnt-mob-quick-nav';
+    quickNav.setAttribute('aria-label', 'Mobile Section Navigator');
+    quickNav.innerHTML = `
+      <a href="#individual" id="mnt-qnav-indiv" onclick="handleMenuNav(event, 'individual')">Private Tours</a>
+      <a href="#group" id="mnt-qnav-group" onclick="handleMenuNav(event, 'group')">Group Tours</a>
+      <a href="#visa" id="mnt-qnav-visa" onclick="handleMenuNav(event, 'visa')">Visa Assistance</a>
+      <a href="#why" id="mnt-qnav-why" onclick="handleMenuNav(event, 'why')">Why MyNextTrip</a>
+      <a href="#contact" id="mnt-qnav-contact" onclick="handleMenuNav(event, 'contact')">Contact</a>
+    `;
+    document.body.appendChild(quickNav);
 
     // Create Mobile Full-Screen Drawer
     const drawer = document.createElement('div');
